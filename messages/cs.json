@@ -42,16 +42,16 @@
     },
     "hero": {
         "badge": "K dispozici pro práci",
-        "role": "Full Stack JavaScript vývojář",
+        "role": "Full-Stack vývojář",
         "greeting": "Ahoj, jsem",
-        "description": "Tvořím škálovatelné webové aplikace od nápadu po produkci pomocí React, Next.js, Node.js a TypeScript.",
+        "description": "Navrhuji, vyvíjím, nasazuji a udržuji webové aplikace od začátku do konce. Při práci používám AI nástroje, za požadavky, rozhodnutí a kvalitu ale odpovídám já.",
         "viewProjects": "Zobrazit projekty",
         "downloadCv": "Stáhnout CV",
         "contactMe": "Kontaktujte mě",
+        "skillsNote": "Komerční zkušenosti a praktický výcvik",
         "card": {
-            "role": "Full Stack vývojář",
-            "location": "Česká republika",
-            "focus": "Produkčně připravené webové aplikace"
+            "role": "Full-Stack vývojář",
+            "location": "Česká republika"
         }
     },
     "videoIntro": {
@@ -64,24 +64,24 @@
     "about": {
         "section": {
             "subtitle": "O mně",
-            "title": "Full Stack vývojář, kterého baví tvořit moderní webové aplikace.",
+            "title": "Full-Stack vývojář, který vede webové aplikace od nápadu až po údržbu.",
             "moreAboutMe": "Více o mně",
-            "p1": "Full Stack JavaScript vývojář se sídlem v České republice, se specializací na React, Next.js, Node.js a TypeScript.",
-            "p2": "Mám komerční zkušenosti s vývojem produkčních webových aplikací, návrhem REST API, implementací byznysové logiky, prací s PostgreSQL a MongoDB a nasazováním aplikací pomocí Dockeru a linuxových serverů.",
-            "p3": "Baví mě řešit složité problémy, učit se nové technologie a vytvářet produkty, které uživatelům přinášejí reálnou hodnotu."
+            "p1": "Působím v České republice a specializuji se na React, Next.js, Node.js a TypeScript.",
+            "p2": "Jako jediný vývojář komerční platformy pro objednávky z restaurací jsem navrhl architekturu a vytvořil frontend, backend i integrace. Platformu jsem také nasadil a udržuji ji.",
+            "p3": "Při plánování, vývoji a kontrole kódu používám AI nástroje, například Claude Code. Za požadavky, technická rozhodnutí a kvalitu odpovídám já."
         },
         "page": {
             "eyebrow": "O mně",
             "title": "Tvorba moderních webových aplikací, od nápadu po produkci.",
-            "lede": "Jsem Serhii Yemets, Full Stack JavaScript vývojář, kterého baví měnit složité problémy v čistá, spolehlivá a udržovatelná řešení.",
-            "p1": "Full Stack JavaScript vývojář se sídlem v České republice, se specializací na React, Next.js, Node.js a TypeScript. Tvořím kompletní webové aplikace s důrazem na výkon, přístupnost a čistou architekturu.",
-            "p2": "Mám komerční zkušenosti s vývojem produkčních webových aplikací, návrhem REST API, implementací byznysové logiky, prací s PostgreSQL a MongoDB a nasazováním aplikací pomocí Dockeru a linuxových serverů.",
-            "p3": "Záleží mi na detailech, díky nimž software působí precizně — promyšlené interakce, konzistentní design systémy a kód, se kterým se ostatním vývojářům dobře pracuje. Neustále se učím a hledám další výzvu, kterou stojí za to vyřešit.",
+            "lede": "Jsem Serhii Yemets, Full-Stack vývojář, kterého baví měnit složité problémy v čistá, spolehlivá a udržovatelná řešení.",
+            "p1": "Působím v České republice a specializuji se na React, Next.js, Node.js a TypeScript. Pokrývám celou cestu webové aplikace: požadavky, architekturu, vývoj, testování, nasazení i údržbu.",
+            "p2": "Komerční zkušenosti mám z platformy pro objednávky z restaurací, kterou jsem vytvořil jako jediný vývojář. Zahrnují REST API, byznysovou logiku, MongoDB, integrace služeb třetích stran a nasazení na linuxový server s Nginx a PM2.",
+            "p3": "Vývoj s podporou AI je součástí mého postupu. Začínám specifikací, při implementaci používám nástroje jako Claude Code a výsledek ověřuji automatizovanými testy a kontrolou kódu. Za požadavky, rozhodnutí a kvalitu odpovídám já.",
             "facts": {
                 "location": "Lokalita",
                 "locationValue": "Česká republika",
                 "role": "Role",
-                "roleValue": "Full Stack vývojář",
+                "roleValue": "Full-Stack vývojář",
                 "focus": "Zaměření",
                 "focusValue": "Produkční webové aplikace"
             },
@@ -93,13 +93,31 @@
     },
     "techStack": {
         "subtitle": "Tech Stack",
-        "title": "Technologie, které používám",
-        "description": "Moderní technologie, které používám k tvorbě škálovatelných, responzivních a produkčně připravených webových aplikací.",
+        "title": "Dovednosti a zkušenosti",
+        "description": "Osm oblastí s jasným označením, kde jsem danou dovednost použil.",
         "categories": {
             "frontend": "Frontend",
             "backend": "Backend",
-            "tools": "Nástroje",
-            "devops": "Nasazení a DevOps"
+            "databases": "Databáze",
+            "integrations": "API a integrace",
+            "testing": "Testování a zajištění kvality",
+            "cloud": "Cloud a DevOps",
+            "security": "Zabezpečení aplikací",
+            "ai": "Vývoj s podporou AI"
+        },
+        "levels": {
+            "commercial": {
+                "name": "Komerční zkušenosti",
+                "description": "Použito v komerčním projektu."
+            },
+            "training": {
+                "name": "Praktický výcvik",
+                "description": "Použito v kurzech, osobních a týmových projektech nebo soutěžích."
+            },
+            "studied": {
+                "name": "Nastudované technologie",
+                "description": "Naučeno, ale bez vazby na konkrétní projekt."
+            }
         }
     },
     "featuredProjects": {
@@ -170,7 +188,7 @@
         }
     },
     "footer": {
-        "tagline": "Full Stack JavaScript vývojář, který tvoří škálovatelné a produkčně připravené webové aplikace.",
+        "tagline": "Full-Stack vývojář, který navrhuje, vyvíjí, nasazuje a udržuje webové aplikace.",
         "rights": "© {year} Serhii Yemets. Všechna práva vyhrazena.",
         "navLabel": "Patička"
     },

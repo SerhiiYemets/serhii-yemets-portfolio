@@ -42,16 +42,16 @@
     },
     "hero": {
         "badge": "Available for work",
-        "role": "Full Stack JavaScript Developer",
+        "role": "Full-Stack Developer",
         "greeting": "Hi, I'm",
-        "description": "I build scalable web applications from idea to production using React, Next.js, Node.js and TypeScript.",
+        "description": "I design, build, deploy and maintain web applications end to end. I use AI tools in my work and stay responsible for requirements, decisions and quality.",
         "viewProjects": "View Projects",
         "downloadCv": "Download CV",
         "contactMe": "Contact Me",
+        "skillsNote": "Commercial experience and practical training",
         "card": {
-            "role": "Full Stack Developer",
-            "location": "Czech Republic",
-            "focus": "Production-ready web apps"
+            "role": "Full-Stack Developer",
+            "location": "Czech Republic"
         }
     },
     "videoIntro": {
@@ -64,24 +64,24 @@
     "about": {
         "section": {
             "subtitle": "About Me",
-            "title": "Full Stack Developer passionate about building modern web applications.",
+            "title": "Full-Stack Developer who takes web applications from idea to maintenance.",
             "moreAboutMe": "More about me",
-            "p1": "Full Stack JavaScript Developer based in the Czech Republic, specializing in React, Next.js, Node.js and TypeScript.",
-            "p2": "I have commercial experience developing production web applications, designing REST APIs, implementing business logic, working with PostgreSQL and MongoDB, and deploying applications using Docker and Linux servers.",
-            "p3": "I enjoy solving complex problems, learning new technologies and creating products that deliver real value to users."
+            "p1": "I'm based in the Czech Republic and specialize in React, Next.js, Node.js and TypeScript.",
+            "p2": "As the sole developer of a commercial restaurant ordering platform, I designed the architecture and built the frontend, backend and integrations. I also deployed the platform and maintain it.",
+            "p3": "I use AI tools such as Claude Code in planning, development and review. Requirements, technical decisions and quality remain my responsibility."
         },
         "page": {
             "eyebrow": "About Me",
             "title": "Building modern web applications, from idea to production.",
-            "lede": "I'm Serhii Yemets, a Full Stack JavaScript Developer who enjoys turning complex problems into clean, reliable and maintainable products.",
-            "p1": "Full Stack JavaScript Developer based in the Czech Republic, specializing in React, Next.js, Node.js and TypeScript. I build end-to-end web applications with a strong focus on performance, accessibility and clean architecture.",
-            "p2": "I have commercial experience developing production web applications, designing REST APIs, implementing business logic, working with PostgreSQL and MongoDB, and deploying applications using Docker and Linux servers.",
-            "p3": "I care about the details that make software feel polished — thoughtful interactions, consistent design systems and code that other developers enjoy working with. I'm always learning and looking for the next challenge worth solving.",
+            "lede": "I'm Serhii Yemets, a Full-Stack Developer who enjoys turning complex problems into clean, reliable and maintainable products.",
+            "p1": "I'm based in the Czech Republic and specialize in React, Next.js, Node.js and TypeScript. I cover the whole path of a web application: requirements, architecture, development, testing, deployment and maintenance.",
+            "p2": "My commercial experience comes from a restaurant ordering platform that I built as the sole developer. It covers a REST API, business logic, MongoDB, third-party integrations and deployment to a Linux server with Nginx and PM2.",
+            "p3": "AI-assisted engineering is part of my process. I start with a specification, use tools such as Claude Code during implementation, and check the result with automated tests and code review. I stay responsible for requirements, decisions and quality.",
             "facts": {
                 "location": "Location",
                 "locationValue": "Czech Republic",
                 "role": "Role",
-                "roleValue": "Full Stack Developer",
+                "roleValue": "Full-Stack Developer",
                 "focus": "Focus",
                 "focusValue": "Production web apps"
             },
@@ -93,13 +93,31 @@
     },
     "techStack": {
         "subtitle": "Tech Stack",
-        "title": "Technologies I Use",
-        "description": "Modern technologies that I use to build scalable, responsive and production-ready web applications.",
+        "title": "Skills and Experience",
+        "description": "Eight areas, with a clear note of where each skill was used.",
         "categories": {
             "frontend": "Frontend",
             "backend": "Backend",
-            "tools": "Tools",
-            "devops": "Deployment & DevOps"
+            "databases": "Databases",
+            "integrations": "API & Integrations",
+            "testing": "Testing & Quality Assurance",
+            "cloud": "Cloud & DevOps",
+            "security": "Application Security",
+            "ai": "AI-Assisted Development"
+        },
+        "levels": {
+            "commercial": {
+                "name": "Commercial Experience",
+                "description": "Used in a commercial project."
+            },
+            "training": {
+                "name": "Practical Training",
+                "description": "Used in courses, personal and team projects, or competitions."
+            },
+            "studied": {
+                "name": "Studied Technology",
+                "description": "Learned, but not linked to a specific project."
+            }
         }
     },
     "featuredProjects": {
@@ -170,7 +188,7 @@
         }
     },
     "footer": {
-        "tagline": "Full Stack JavaScript Developer building scalable, production-ready web applications.",
+        "tagline": "Full-Stack Developer who designs, builds, deploys and maintains web applications.",
         "rights": "© {year} Serhii Yemets. All rights reserved.",
         "navLabel": "Footer"
     },

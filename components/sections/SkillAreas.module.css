@@ -1,0 +1,145 @@
+.legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 32px;
+
+    margin-bottom: 28px;
+
+    list-style: none;
+}
+
+.legendItem {
+    color: var(--color-text-tertiary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.level {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.marker {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+
+    border: 1.5px solid var(--color-accent);
+    border-radius: var(--radius-full);
+}
+
+.commercial {
+    background: var(--color-accent);
+}
+
+.training {
+    background: linear-gradient(90deg, var(--color-accent) 50%, transparent 50%);
+}
+
+.studied {
+    background: transparent;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-card);
+
+    transition:
+        border-color var(--transition),
+        background var(--transition);
+}
+
+.card:hover {
+    border-color: var(--color-border-hover);
+    background: var(--color-card-hover);
+}
+
+.cardTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--color-text);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.cardTitle svg {
+    flex-shrink: 0;
+    color: var(--color-accent);
+}
+
+.group {
+    display: grid;
+    grid-template-columns: 172px 1fr;
+    align-items: start;
+    gap: 4px 16px;
+}
+
+.list {
+    display: flex;
+    flex-wrap: wrap;
+
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.6;
+
+    list-style: none;
+}
+
+.list li:not(:last-child)::after {
+    content: "·";
+    margin: 0 8px;
+    color: var(--color-text-tertiary);
+}
+
+.studiedLine {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+
+    margin-top: 20px;
+    padding: 16px 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+@media (max-width: 860px) {
+    .legend,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .card {
+        padding: 20px;
+    }
+
+    .studiedLine {
+        padding: 16px 20px;
+    }
+
+    .group {
+        grid-template-columns: 1fr;
+    }
+}

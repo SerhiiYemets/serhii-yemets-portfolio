@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ensureLocale } from "@/i18n/locale";
 import { buildAlternates } from "@/i18n/metadata";
-import { techStack } from "@/data/techStack";
 import Reveal from "@/components/ui/Reveal";
+import SkillAreas from "@/components/sections/SkillAreas";
 import styles from "./page.module.css";
 
 interface PageProps {
@@ -38,7 +38,6 @@ export default async function AboutPage({ params }: PageProps) {
 
 function AboutContent() {
     const t = useTranslations("about.page");
-    const tCategory = useTranslations("techStack.categories");
 
     const facts = [
         { label: t("facts.location"), value: t("facts.locationValue"), Icon: MapPin },
@@ -84,26 +83,7 @@ function AboutContent() {
                         <h2 className={styles.skillsTitle}>{t("skillsTitle")}</h2>
                     </Reveal>
 
-                    <div className={styles.skillsGrid}>
-                        {techStack.map((category, index) => (
-                            <Reveal
-                                key={category.key}
-                                className={styles.skillCard}
-                                delay={index * 0.06}
-                            >
-                                <h3 className={styles.skillCardTitle}>
-                                    {tCategory(category.key)}
-                                </h3>
-                                <div className={styles.tags}>
-                                    {category.technologies.map((tech) => (
-                                        <span key={tech} className={styles.tag}>
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
-                            </Reveal>
-                        ))}
-                    </div>
+                    <SkillAreas />
                 </section>
 
                 <Reveal className={styles.cta}>

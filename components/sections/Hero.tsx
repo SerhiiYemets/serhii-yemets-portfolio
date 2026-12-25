@@ -1,34 +1,15 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
+import { getHeroDirections } from "@/lib/techStack";
 import styles from "./Hero.module.css";
 
-const stack = [
-    "HTML5",
-    "CSS3",
-    "JavaScript",
-    "TypeScript",
-    "Next.js",
-    "React",
-    "Node.js",
-    "Express",
-    "PostgreSQL",
-    "MongoDB",
-    "Docker",
-    "Tailwind CSS",
-    "GraphQL",
-    "Shopify Storefront API",
-    "Terraform",
-    "AWS EC2",
-    "AWS S3",
-];
-
-const highlights = ["JavaScript", "React", "Next.js", "Node.js", "TypeScript", "PostgreSQL", "MongoDB",
-    "Docker", "Tailwind CSS", "GraphQL",];
+const directions = getHeroDirections();
 
 export default function Hero() {
     const prefersReducedMotion = useReducedMotion();
@@ -88,19 +69,24 @@ export default function Hero() {
                             <ArrowRight size={18} />
                         </Link>
 
-                        <Link href="/contact" className={styles.ghostButton}>
+                        <Link href="/contact" className={styles.secondaryButton}>
                             <Mail size={18} />
                             {t("contactMe")}
                         </Link>
                     </motion.div>
 
-                    <motion.ul className={styles.techList} variants={item}>
-                        {highlights.map((tech) => (
-                            <li key={tech} className={styles.techItem}>
-                                {tech}
-                            </li>
-                        ))}
-                    </motion.ul>
+                    <motion.div className={styles.directions} variants={item}>
+                        <p className={styles.directionsNote}>{t("skillsNote")}</p>
+
+                        <dl className={styles.directionsList}>
+                            {directions.map(({ key, skills }) => (
+                                <Fragment key={key}>
+                                    <dt>{key}</dt>
+                                    <dd>{skills.join(", ")}</dd>
+                                </Fragment>
+                            ))}
+                        </dl>
+                    </motion.div>
                 </motion.div>
 
                 <motion.div
@@ -121,15 +107,27 @@ export default function Hero() {
                     </div>
 
                     <pre className={styles.code}>
-                        <code>{`const developer = {
-  name: "Serhii Yemets",
-  role: "${t("card.role")}",
+                        <code>
+                            {`const developer = {
   location: "${t("card.location")}",
-  stack: [
-${stack.map((entry) => `    "${entry}"`).join(",\n")}
-  ],
-  focus: "${t("card.focus")}",
-};`}</code>
+  // ${t("skillsNote")}
+`}
+                            {directions.map(({ key, skills }) => (
+                                <Fragment key={key}>
+                                    {"  "}
+                                    <span className={styles.codeDirection}>{key}</span>
+                                    {": ["}
+                                    {skills.map((skill, index) => (
+                                        <Fragment key={skill}>
+                                            {index > 0 && ", "}
+                                            <span className={styles.codeSkill}>{`"${skill}"`}</span>
+                                        </Fragment>
+                                    ))}
+                                    {"],\n"}
+                                </Fragment>
+                            ))}
+                            {"};"}
+                        </code>
                     </pre>
                 </motion.div>
             </div>

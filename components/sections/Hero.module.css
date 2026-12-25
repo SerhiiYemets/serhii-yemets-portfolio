@@ -117,8 +117,7 @@
 }
 
 .primaryButton,
-.secondaryButton,
-.ghostButton {
+.secondaryButton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -162,47 +161,34 @@
     transform: translateY(-2px);
 }
 
-.ghostButton {
+.directions {
+    display: none;
+    margin-top: 24px;
+}
+
+.directionsNote {
+    margin-bottom: 6px;
+    color: var(--color-text-tertiary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.directionsList {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1px 14px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.directionsList dt {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.directionsList dd {
     color: var(--color-text-secondary);
-}
-
-.ghostButton:hover {
-    color: var(--color-text);
-    background: rgba(148, 163, 184, 0.08);
-}
-
-.techList {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-
-    margin-top: 40px;
-    padding-top: 28px;
-    border-top: 1px solid var(--color-border);
-
-    list-style: none;
-}
-
-.techItem {
-    position: relative;
-    padding-left: 18px;
-
-    color: var(--color-text-secondary);
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.techItem::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-
-    width: 6px;
-    height: 6px;
-    border-radius: var(--radius-full);
-    background: var(--color-accent);
 }
 
 .codeCard {
@@ -252,16 +238,27 @@
 
 .code {
     overflow-x: auto;
-    padding: 24px;
+    padding: 20px 16px;
 
     color: #93c5fd;
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: clamp(12px, 1vw, 13.5px);
     line-height: 1.85;
     tab-size: 2;
 }
 
-@media (max-width: 960px) {
+.codeDirection {
+    color: #38bdf8;
+}
+
+.codeSkill {
+    color: #86efac;
+    font-size: clamp(12px, calc(1.35vw - 1.8px), 15px);
+    font-weight: 600;
+    line-height: 1;
+}
+
+@media (max-width: 1024px) {
     .container {
         grid-template-columns: 1fr;
         gap: 44px;
@@ -269,6 +266,14 @@
 
     .content {
         max-width: 640px;
+    }
+
+    .directions {
+        display: block;
+    }
+
+    .codeCard {
+        display: none;
     }
 }
 
@@ -279,14 +284,8 @@
     }
 
     .primaryButton,
-    .secondaryButton,
-    .ghostButton {
+    .secondaryButton {
         width: 100%;
-    }
-
-    .code {
-        font-size: 12.5px;
-        padding: 18px;
     }
 }
 

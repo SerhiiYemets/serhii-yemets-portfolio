@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import { ensureLocale } from "@/i18n/locale";
-import { buildAlternates } from "@/i18n/metadata";
+import { buildPageMetadata } from "@/i18n/metadata";
 import Reveal from "@/components/ui/Reveal";
 import SkillAreas from "@/components/sections/SkillAreas";
 import styles from "./page.module.css";
@@ -18,15 +18,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const locale = ensureLocale((await params).locale);
     const t = await getTranslations({ locale, namespace: "metadata" });
 
-    return {
+    return buildPageMetadata({
+        locale,
+        path: "/about",
         title: t("about.title"),
         description: t("about.description"),
-        alternates: buildAlternates(locale, "/about"),
-        openGraph: {
-            title: t("about.title"),
-            description: t("about.description"),
-        },
-    };
+    });
 }
 
 export default async function AboutPage({ params }: PageProps) {

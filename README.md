@@ -1,278 +1,141 @@
 # Serhii Yemets — Portfolio
 
-🇬🇧 English | 🇨🇿 Čeština
+🇬🇧 English | [🇨🇿 Čeština](#čeština)
 
----
+## English
 
-# 🇬🇧 English
+### Overview
 
-## Overview
+The source code of my personal portfolio. I am a **Full-Stack Developer**, and the site presents my commercial, team and personal projects, skills, education and achievements.
 
-This repository contains my personal developer portfolio built with **Next.js**, showcasing my commercial, team, and personal projects.
+Live site: https://serhiiyemets.com
 
-The portfolio highlights my experience as a **Full Stack JavaScript Developer**, including frontend, backend, deployment, and modern web development practices.
+### Features
 
-## Live Demo
+- Three languages: English, Czech and Ukrainian
+- Project pages grouped into Commercial, Team and Personal Projects
+- Statically generated pages
+- Localized metadata, link previews, a sitemap and `robots.txt`
+- Responsive dark design with reduced motion support
 
-https://serhii-yemets-portfolio.vercel.app/en
+### Tech Stack
 
----
-
-## Features
-
-- Modern responsive UI
-- Multi-language support (English, Czech, Ukrainian)
-- Commercial, Team and Personal Projects
-- Dynamic project pages
-- SEO optimized
-- Server Side Rendering (SSR)
-- Static Generation (SSG)
-- Optimized images
-- Dark modern design
-- Mobile-first layout
-- Accessibility focused
-
----
-
-## Tech Stack
-
-### Frontend
-
-- Next.js
-- React
+- Next.js 16 (App Router) and React 19 with React Compiler
 - TypeScript
+- next-intl for translations and language-prefixed routes
 - CSS Modules
-- React Query
-- Zustand
+- Framer Motion for animations
+- Lucide React for icons, clsx for class names
+- Google Analytics through `@next/third-parties`
+- ESLint
 
-### Backend
-
-- Node.js
-- Express.js
-- MongoDB
-- REST API
-- JWT Authentication
-
-### Deployment
-
-- Vercel
-- Hetzner VPS
-- PM2
-- Nginx
-- Linux
-
-### Tools
-
-- Git
-- GitHub
-- VS Code
-- Postman
-- Figma
-
----
-
-## Getting Started
-
-Clone the repository
+### Getting Started
 
 ```bash
-git clone <repository-url>
-```
-
-Go to the project directory
-
-```bash
-cd project-name
-```
-
-Install dependencies
-
-```bash
+git clone https://github.com/SerhiiYemets/serhii-yemets-portfolio.git
+cd serhii-yemets-portfolio
 npm install
-```
-
-Run development server
-
-```bash
 npm run dev
 ```
 
-Open
+Open http://localhost:3000.
+
+### Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create the production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+The build downloads the Inter font from Google Fonts, so it needs network access.
+
+### Project Structure
 
 ```
-http://localhost:3000
+app/          Pages, layout, sitemap and robots.txt
+components/   Layout, sections, cards and UI elements
+constants/    Navigation items
+data/         Projects, skills, achievements and contact links
+i18n/         Language routing and page metadata
+lib/          Project, skill and analytics helpers
+messages/     Interface texts in three languages
+public/       Images and certificates
+types/        Shared TypeScript types
+proxy.ts      Language detection and redirects
 ```
 
----
+### Contact
 
-## Production Build
-
-```bash
-npm run build
-npm start
-```
+LinkedIn: https://www.linkedin.com/in/serhii-yemets/
 
 ---
 
-## Project Structure
+## Čeština
 
-```
-app/
-components/
-data/
-hooks/
-lib/
-public/
-types/
-```
+### Přehled
 
----
+Zdrojový kód mého osobního portfolia. Jsem **Full-Stack vývojář** a web představuje mé komerční, týmové a osobní projekty, dovednosti, vzdělání a úspěchy.
 
-## Contact
+Web: https://serhiiyemets.com
 
-**Serhii Yemets**
+### Funkce
 
-Full Stack JavaScript Developer
+- Tři jazyky: angličtina, čeština a ukrajinština
+- Stránky projektů rozdělené na komerční, týmové a osobní
+- Staticky generované stránky
+- Lokalizovaná metadata, náhledy odkazů, sitemap a `robots.txt`
+- Responzivní tmavý design s podporou omezeného pohybu
 
-LinkedIn:
-https://www.linkedin.com/in/serhii-yemets/
+### Použité technologie
 
----
-
-# 🇨🇿 Čeština
-
-## Přehled
-
-Tento repozitář obsahuje moje osobní vývojářské portfolio vytvořené pomocí **Next.js**.
-
-Portfolio představuje moje komerční, týmové i osobní projekty a ukazuje mé zkušenosti jako **Full Stack JavaScript Developer**.
-
----
-
-## Živá ukázka
-
-https://serhii-yemets-portfolio.vercel.app/cs
-
----
-
-## Funkce
-
-- Moderní responzivní uživatelské rozhraní
-- Vícejazyčná podpora (angličtina, čeština, ukrajinština)
-- Komerční, týmové a osobní projekty
-- Dynamické stránky projektů
-- SEO optimalizace
-- Server Side Rendering (SSR)
-- Static Site Generation (SSG)
-- Optimalizované obrázky
-- Moderní tmavý design
-- Mobile-first přístup
-- Důraz na přístupnost
-
----
-
-## Použité technologie
-
-### Frontend
-
-- Next.js
-- React
+- Next.js 16 (App Router) a React 19 s React Compilerem
 - TypeScript
+- next-intl pro překlady a adresy s jazykovým prefixem
 - CSS Modules
-- React Query
-- Zustand
+- Framer Motion pro animace
+- Lucide React pro ikony, clsx pro názvy tříd
+- Google Analytics přes `@next/third-parties`
+- ESLint
 
-### Backend
-
-- Node.js
-- Express.js
-- MongoDB
-- REST API
-- JWT autentizace
-
-### Nasazení
-
-- Vercel
-- Hetzner VPS
-- PM2
-- Nginx
-- Linux
-
-### Nástroje
-
-- Git
-- GitHub
-- VS Code
-- Postman
-- Figma
-
----
-
-## Spuštění projektu
-
-Naklonujte repozitář
+### Spuštění projektu
 
 ```bash
-git clone <repository-url>
-```
-
-Přejděte do složky projektu
-
-```bash
-cd project-name
-```
-
-Nainstalujte závislosti
-
-```bash
+git clone https://github.com/SerhiiYemets/serhii-yemets-portfolio.git
+cd serhii-yemets-portfolio
 npm install
-```
-
-Spusťte vývojový server
-
-```bash
 npm run dev
 ```
 
-Otevřete
+Otevřete http://localhost:3000.
+
+### Příkazy
+
+| Příkaz | Účel |
+| --- | --- |
+| `npm run dev` | Spustí vývojový server |
+| `npm run build` | Vytvoří produkční build |
+| `npm start` | Spustí produkční build |
+| `npm run lint` | Spustí ESLint |
+
+Build stahuje písmo Inter z Google Fonts, proto potřebuje přístup k síti.
+
+### Struktura projektu
 
 ```
-http://localhost:3000
+app/          Stránky, layout, sitemap a robots.txt
+components/   Layout, sekce, karty a prvky rozhraní
+constants/    Položky navigace
+data/         Projekty, dovednosti, úspěchy a kontaktní odkazy
+i18n/         Jazykové směrování a metadata stránek
+lib/          Pomocné funkce pro projekty, dovednosti a analytiku
+messages/     Texty rozhraní ve třech jazycích
+public/       Obrázky a certifikáty
+types/        Sdílené typy TypeScriptu
+proxy.ts      Rozpoznání jazyka a přesměrování
 ```
 
----
+### Kontakt
 
-## Produkční build
-
-```bash
-npm run build
-npm start
-```
-
----
-
-## Struktura projektu
-
-```
-app/
-components/
-data/
-hooks/
-lib/
-public/
-types/
-```
-
----
-
-## Kontakt
-
-**Serhii Yemets**
-
-Full Stack JavaScript Developer
-
-LinkedIn:
-https://www.linkedin.com/in/serhii-yemets/
-
-
-
+LinkedIn: https://www.linkedin.com/in/serhii-yemets/

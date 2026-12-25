@@ -1,18 +1,17 @@
 {
     "metadata": {
         "titleTemplate": "%s | Serhii Yemets",
-        "ogDescription": "Full Stack JavaScript Developer specializing in React, Next.js, Node.js and TypeScript.",
         "home": {
-            "title": "Serhii Yemets — Full Stack JavaScript Developer",
-            "description": "Full Stack JavaScript Developer specializing in React, Next.js, Node.js and TypeScript. Building scalable, production-ready web applications from idea to deployment."
+            "title": "Serhii Yemets — Full-Stack Developer",
+            "description": "Full-Stack Developer specializing in React, Next.js, Node.js and TypeScript. Building scalable, production-ready web applications from idea to deployment."
         },
         "about": {
             "title": "About",
-            "description": "Full Stack JavaScript Developer based in the Czech Republic, specializing in React, Next.js, Node.js and TypeScript."
+            "description": "Full-Stack Developer based in the Czech Republic, specializing in React, Next.js, Node.js and TypeScript."
         },
         "contact": {
             "title": "Contact",
-            "description": "Get in touch with Serhii Yemets — Full Stack JavaScript Developer. Available for freelance work and full-time opportunities."
+            "description": "Get in touch with Serhii Yemets — Full-Stack Developer. Available for freelance work and full-time opportunities."
         },
         "commercial": {
             "title": "Commercial Projects",

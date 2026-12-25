@@ -1,18 +1,17 @@
 {
     "metadata": {
         "titleTemplate": "%s | Serhii Yemets",
-        "ogDescription": "Full Stack JavaScript розробник зі спеціалізацією на React, Next.js, Node.js і TypeScript.",
         "home": {
-            "title": "Serhii Yemets — Full Stack JavaScript розробник",
-            "description": "Full Stack JavaScript розробник зі спеціалізацією на React, Next.js, Node.js і TypeScript. Створюю масштабовані, готові до продакшену вебзастосунки від ідеї до розгортання."
+            "title": "Serhii Yemets — Full-Stack розробник",
+            "description": "Full-Stack розробник зі спеціалізацією на React, Next.js, Node.js і TypeScript. Створюю масштабовані, готові до продакшену вебзастосунки від ідеї до розгортання."
         },
         "about": {
             "title": "Про мене",
-            "description": "Full Stack JavaScript розробник із Чехії, зі спеціалізацією на React, Next.js, Node.js і TypeScript."
+            "description": "Full-Stack розробник із Чехії, зі спеціалізацією на React, Next.js, Node.js і TypeScript."
         },
         "contact": {
             "title": "Контакти",
-            "description": "Зв'яжіться з Serhii Yemets — Full Stack JavaScript розробником. Відкритий до фрилансу та повної зайнятості."
+            "description": "Зв'яжіться з Serhii Yemets — Full-Stack розробником. Відкритий до фрилансу та повної зайнятості."
         },
         "commercial": {
             "title": "Комерційні проєкти",

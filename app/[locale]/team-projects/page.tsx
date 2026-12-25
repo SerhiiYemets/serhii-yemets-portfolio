@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ensureLocale } from "@/i18n/locale";
-import { buildAlternates } from "@/i18n/metadata";
+import { buildPageMetadata } from "@/i18n/metadata";
 import { getProjectsByCategory } from "@/lib/projects";
 import ProjectsList from "@/components/sections/ProjectsList";
 
@@ -14,15 +14,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const locale = ensureLocale((await params).locale);
     const t = await getTranslations({ locale, namespace: "metadata" });
 
-    return {
+    return buildPageMetadata({
+        locale,
+        path: "/team-projects",
         title: t("team.title"),
         description: t("team.description"),
-        alternates: buildAlternates(locale, "/team-projects"),
-        openGraph: {
-            title: t("team.title"),
-            description: t("team.description"),
-        },
-    };
+    });
 }
 
 export default async function TeamProjectsPage({ params }: PageProps) {

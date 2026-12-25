@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { ensureLocale } from "@/i18n/locale";
-import { buildAlternates } from "@/i18n/metadata";
+import { buildPageMetadata } from "@/i18n/metadata";
 import { projectsMeta } from "@/data/projects";
 import {
     getLocalizedProject,
@@ -48,16 +48,13 @@ export async function generateMetadata({
 
     const cover = getProjectCover(project);
 
-    return {
+    return buildPageMetadata({
+        locale,
+        path: `/projects/${slug}`,
         title: project.title,
         description: project.shortDescription,
-        alternates: buildAlternates(locale, `/projects/${slug}`),
-        openGraph: {
-            title: project.title,
-            description: project.shortDescription,
-            images: [{ url: cover.kind === "image" ? cover.src : "/og-image.png" }],
-        },
-    };
+        image: cover.kind === "image" ? cover.src : undefined,
+    });
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

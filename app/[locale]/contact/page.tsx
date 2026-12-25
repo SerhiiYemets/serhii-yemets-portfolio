@@ -3,7 +3,7 @@ import { Mail, ArrowUpRight, Phone } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ensureLocale } from "@/i18n/locale";
-import { buildAlternates } from "@/i18n/metadata";
+import { buildPageMetadata } from "@/i18n/metadata";
 import { socialLinks } from "@/data/socialLinks";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import Reveal from "@/components/ui/Reveal";
@@ -18,15 +18,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const locale = ensureLocale((await params).locale);
     const t = await getTranslations({ locale, namespace: "metadata" });
 
-    return {
+    return buildPageMetadata({
+        locale,
+        path: "/contact",
         title: t("contact.title"),
         description: t("contact.description"),
-        alternates: buildAlternates(locale, "/contact"),
-        openGraph: {
-            title: t("contact.title"),
-            description: t("contact.description"),
-        },
-    };
+    });
 }
 
 export default async function ContactPage({ params }: PageProps) {

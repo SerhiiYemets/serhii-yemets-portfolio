@@ -5,7 +5,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { routing } from "@/i18n/routing";
 import { ensureLocale } from "@/i18n/locale";
-import { buildAlternates, getOpenGraphLocale } from "@/i18n/metadata";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import "../globals.css";
@@ -41,10 +40,9 @@ export async function generateMetadata({
             default: t("home.title"),
             template: t("titleTemplate"),
         },
-        description: t("home.description"),
         keywords: [
             "Serhii Yemets",
-            "Full Stack Developer",
+            "Full-Stack Developer",
             "JavaScript Developer",
             "React Developer",
             "Next.js Developer",
@@ -54,33 +52,6 @@ export async function generateMetadata({
         ],
         authors: [{ name: "Serhii Yemets" }],
         creator: "Serhii Yemets",
-        openGraph: {
-        type: "website",
-        url: `https://serhiiyemets.com/${locale}`,
-        locale: getOpenGraphLocale(locale),
-        title: t("home.title"),
-        description: t("ogDescription"),
-        siteName: "Serhii Yemets",
-            images: [
-                {
-                    url: "/og-image.png",
-                    width: 1200,
-                    height: 630,
-                    alt: "Serhii Yemets Portfolio",
-                },
-            ],
-        },
-        twitter: {
-            card: "summary_large_image",
-            title: t("home.title"),
-            description: t("ogDescription"),
-            images: ["/og-image.png"],
-        },
-        robots: {
-            index: true,
-            follow: true,
-        },
-        alternates: buildAlternates(locale),
     };
 }
 

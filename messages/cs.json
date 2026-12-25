@@ -1,18 +1,17 @@
 {
     "metadata": {
         "titleTemplate": "%s | Serhii Yemets",
-        "ogDescription": "Full Stack JavaScript vývojář se specializací na React, Next.js, Node.js a TypeScript.",
         "home": {
-            "title": "Serhii Yemets — Full Stack JavaScript vývojář",
-            "description": "Full Stack JavaScript vývojář se specializací na React, Next.js, Node.js a TypeScript. Tvořím škálovatelné a produkčně připravené webové aplikace od nápadu po nasazení."
+            "title": "Serhii Yemets — Full-Stack vývojář",
+            "description": "Full-Stack vývojář se specializací na React, Next.js, Node.js a TypeScript. Tvořím škálovatelné a produkčně připravené webové aplikace od nápadu po nasazení."
         },
         "about": {
             "title": "O mně",
-            "description": "Full Stack JavaScript vývojář se sídlem v České republice, se specializací na React, Next.js, Node.js a TypeScript."
+            "description": "Full-Stack vývojář se sídlem v České republice, se specializací na React, Next.js, Node.js a TypeScript."
         },
         "contact": {
             "title": "Kontakt",
-            "description": "Spojte se se Serhiiem Yemetsem — Full Stack JavaScript vývojářem. K dispozici pro freelance i práci na plný úvazek."
+            "description": "Spojte se se Serhiiem Yemetsem — Full-Stack vývojářem. K dispozici pro freelance i práci na plný úvazek."
         },
         "commercial": {
             "title": "Komerční projekty",

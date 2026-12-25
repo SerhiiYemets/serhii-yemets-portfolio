@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import clsx from "clsx";
 
 import { Link } from "@/i18n/navigation";
 import { Project } from "@/types/project";
@@ -8,16 +9,25 @@ import styles from "./ProjectCard.module.css";
 
 interface ProjectCardProps {
     project: Project;
+    primary?: boolean;
+    imageSizes?: string;
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({
+    project,
+    primary = false,
+    imageSizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px",
+}: ProjectCardProps) {
     const t = useTranslations();
+    const keyFacts = primary ? project.keyFacts : undefined;
+    const factsId = `${project.slug}-facts`;
 
     return (
         <Link
             href={`/projects/${project.slug}`}
-            className={styles.card}
+            className={clsx(styles.card, primary && styles.primary)}
             aria-label={`${t("projectCard.viewProject")}: ${project.title}`}
+            aria-describedby={keyFacts && factsId}
         >
             <div className={styles.imageWrap}>
                 <Image
@@ -25,7 +35,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                     alt={project.title}
                     fill
                     quality={90}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px"
+                    sizes={imageSizes}
                     className={styles.image}
                 />
 
@@ -33,12 +43,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                     <span className={styles.category}>
                         {t(`projectCategories.${project.category}`)}
                     </span>
-
-                    {project.featured && (
-                        <span className={styles.featured}>
-                            {t("projectCard.featured")}
-                        </span>
-                    )}
                 </div>
             </div>
 
@@ -74,6 +78,17 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                     <ArrowUpRight size={17} />
                 </span>
             </div>
+
+            {keyFacts && (
+                <dl id={factsId} className={styles.facts}>
+                    {keyFacts.map(({ label, value }) => (
+                        <div key={label} className={styles.fact}>
+                            <dt>{label}</dt>
+                            <dd>{value}</dd>
+                        </div>
+                    ))}
+                </dl>
+            )}
         </Link>
     );
 }

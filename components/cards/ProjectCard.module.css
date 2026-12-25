@@ -55,8 +55,7 @@
     gap: 8px;
 }
 
-.category,
-.featured {
+.category {
     padding: 5px 11px;
     border-radius: var(--radius-full);
     font-size: 12px;
@@ -64,22 +63,9 @@
     letter-spacing: 0.01em;
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-}
-
-.category {
     border: 1px solid var(--color-border-hover);
     background: rgba(11, 15, 25, 0.7);
     color: var(--color-text);
-}
-
-.featured {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-
-    border: 1px solid var(--color-accent-border);
-    background: rgba(59, 130, 246, 0.16);
-    color: #bfdbfe;
 }
 
 .content {
@@ -179,4 +165,110 @@
 
 .card:hover .cta svg {
     transform: translate(2px, -2px);
+}
+
+.primary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    border-color: var(--color-accent-border);
+}
+
+.primary:hover {
+    border-color: var(--color-accent);
+}
+
+.primary .imageWrap {
+    place-self: stretch;
+    aspect-ratio: 1225 / 590;
+}
+
+.primary .image {
+    object-position: bottom;
+}
+
+.primary .badges {
+    justify-content: flex-end;
+}
+
+.primary .content {
+    justify-content: center;
+    padding: 28px 32px;
+}
+
+.primary .title {
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.1;
+}
+
+.primary .description {
+    font-size: 17px;
+}
+
+.primary .cta {
+    margin-top: 0;
+}
+
+.facts {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--color-border);
+}
+
+.fact {
+    padding: 20px 24px;
+}
+
+.fact + .fact {
+    border-left: 1px solid var(--color-border);
+}
+
+.fact dt {
+    margin-bottom: 6px;
+    color: var(--color-text-tertiary);
+    font-size: 13px;
+}
+
+.fact dd {
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+    .primary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .primary .content {
+        padding: 24px;
+    }
+
+    .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fact:nth-child(3) {
+        border-left: none;
+    }
+
+    .fact:nth-child(n + 3) {
+        border-top: 1px solid var(--color-border);
+    }
+}
+
+@media (max-width: 540px) {
+    .facts {
+        grid-template-columns: 1fr;
+    }
+
+    .fact {
+        padding: 14px 24px;
+    }
+
+    .fact + .fact {
+        border-top: 1px solid var(--color-border);
+        border-left: none;
+    }
 }

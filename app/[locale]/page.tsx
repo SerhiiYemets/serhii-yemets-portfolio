@@ -18,10 +18,10 @@ export default async function Home({
     return (
         <>
             <Hero />
-            <VideoIntroduction />
-            <TechStack />
             <FeaturedProjects />
+            <TechStack />
             <About />
+            <VideoIntroduction />
         </>
     );
 }

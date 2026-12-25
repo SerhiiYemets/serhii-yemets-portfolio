@@ -9,8 +9,7 @@ import { routing } from "@/i18n/routing";
 import { ensureLocale } from "@/i18n/locale";
 import { buildAlternates } from "@/i18n/metadata";
 import { projectsMeta } from "@/data/projects";
-import { getLocalizedProject } from "@/lib/projects";
-import type { ProjectCategory } from "@/types/project";
+import { getLocalizedProject, projectCategoryHrefs } from "@/lib/projects";
 import Reveal from "@/components/ui/Reveal";
 import { GitHubIcon } from "@/components/ui/icons";
 import TrackedLink from "@/components/analytics/TrackedLink";
@@ -23,12 +22,6 @@ interface ProjectPageProps {
         slug: string;
     }>;
 }
-
-const categoryHrefs: Record<ProjectCategory, string> = {
-    commercial: "/commercial-projects",
-    team: "/team-projects",
-    pet: "/pet-projects",
-};
 
 export function generateStaticParams() {
     return routing.locales.flatMap((locale) =>
@@ -77,6 +70,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
     const gallery = project.images.slice(1);
     const hasLinks = Boolean(project.github || project.demo);
+    const { caseStudy } = project;
+    const caseStudyBlocks = caseStudy
+        ? [
+              { title: t("keyFeatures"), items: caseStudy.features },
+              { title: t("myContribution"), items: caseStudy.contribution },
+              { title: t("engineering"), items: caseStudy.engineering },
+              { title: t("outcome"), items: caseStudy.outcome },
+          ]
+        : [];
 
     return (
         <article className={styles.page}>
@@ -84,7 +86,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
             <div className={styles.container}>
                 <Link
-                    href={categoryHrefs[project.category]}
+                    href={projectCategoryHrefs[project.category]}
                     className={styles.backLink}
                 >
                     <ArrowLeft size={16} />
@@ -150,7 +152,20 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             <p className={styles.paragraph}>{project.fullDescription}</p>
                         </Reveal>
 
-                        {project.contribution.length > 0 && (
+                        {caseStudyBlocks.map(({ title, items }) => (
+                            <Reveal key={title} className={styles.block}>
+                                <h2 className={styles.blockTitle}>{title}</h2>
+                                <ul className={styles.timeline}>
+                                    {items.map((item) => (
+                                        <li key={item} className={styles.timelineItem}>
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </Reveal>
+                        ))}
+
+                        {project.contribution && (
                             <Reveal className={styles.block}>
                                 <h2 className={styles.blockTitle}>{t("myContribution")}</h2>
                                 <div className={styles.tags}>
@@ -163,81 +178,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             </Reveal>
                         )}
 
-                        <Reveal className={styles.block}>
-                            <h2 className={styles.blockTitle}>{t("responsibilities")}</h2>
-                            <ul className={styles.timeline}>
-                                {project.responsibilities.map((item) => (
-                                    <li key={item} className={styles.timelineItem}>
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-                        </Reveal>
-
-                        {project.businessChallenges && (
+                        {project.responsibilities && (
                             <Reveal className={styles.block}>
-                                <h2 className={styles.blockTitle}>
-                                    {t("businessChallenges")}
-                                </h2>
-
+                                <h2 className={styles.blockTitle}>{t("responsibilities")}</h2>
                                 <ul className={styles.timeline}>
-                                    {project.businessChallenges.map((item) => (
-                                        <li key={item} className={styles.timelineItem}>
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </Reveal>
-                        )}
-
-                        {project.solutions && (
-                            <Reveal className={styles.block}>
-                                <h2 className={styles.blockTitle}>{t("solutions")}</h2>
-
-                                <ul className={styles.timeline}>
-                                    {project.solutions.map((item) => (
-                                        <li key={item} className={styles.timelineItem}>
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </Reveal>
-                        )}
-
-                        {project.infrastructure && (
-                            <Reveal className={styles.block}>
-                                <h2 className={styles.blockTitle}>{t("infrastructure")}</h2>
-
-                                <div className={styles.tags}>
-                                    {project.infrastructure.map((item) => (
-                                        <span key={item} className={styles.tag}>
-                                            {item}
-                                        </span>
-                                    ))}
-                                </div>
-                            </Reveal>
-                        )}
-
-                        {project.achievements && (
-                            <Reveal className={styles.block}>
-                                <h2 className={styles.blockTitle}>{t("achievements")}</h2>
-
-                                <ul className={styles.timeline}>
-                                    {project.achievements.map((item) => (
-                                        <li key={item} className={styles.timelineItem}>
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </Reveal>
-                        )}
-
-                        {project.lessonsLearned && (
-                            <Reveal className={styles.block}>
-                                <h2 className={styles.blockTitle}>{t("lessonsLearned")}</h2>
-
-                                <ul className={styles.timeline}>
-                                    {project.lessonsLearned.map((item) => (
+                                    {project.responsibilities.map((item) => (
                                         <li key={item} className={styles.timelineItem}>
                                             {item}
                                         </li>
@@ -294,6 +239,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                                 ))}
                             </div>
                         </div>
+
+                        {project.infrastructure && (
+                            <div className={styles.card}>
+                                <h3 className={styles.cardTitle}>{t("infrastructure")}</h3>
+                                <div className={styles.tags}>
+                                    {project.infrastructure.map((item) => (
+                                        <span key={item} className={styles.tag}>
+                                            {item}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
 
                         {hasLinks && (
                             <div className={styles.card}>

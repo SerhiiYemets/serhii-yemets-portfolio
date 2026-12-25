@@ -2,18 +2,27 @@ import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
-import { getFeaturedProjects } from "@/lib/projects";
+import {
+    getFeaturedProjects,
+    getProjectCounts,
+    projectCategoryHrefs,
+} from "@/lib/projects";
+import type { ProjectCategory } from "@/types/project";
 import ProjectCard from "@/components/cards/ProjectCard";
 import Reveal from "@/components/ui/Reveal";
 import styles from "./FeaturedProjects.module.css";
 
+const categories: ProjectCategory[] = ["commercial", "team", "pet"];
+
 export default function FeaturedProjects() {
     const locale = useLocale();
     const t = useTranslations("featuredProjects");
-    const featuredProjects = getFeaturedProjects(locale);
+    const tPages = useTranslations("projectsPages");
+    const [primaryProject, ...otherProjects] = getFeaturedProjects(locale);
+    const counts = getProjectCounts();
 
     return (
-        <section className={styles.section}>
+        <section id="projects" className={styles.section}>
             <div className={styles.container}>
                 <Reveal className={styles.header}>
                     <p className={styles.subtitle}>{t("subtitle")}</p>
@@ -23,24 +32,43 @@ export default function FeaturedProjects() {
                     <p className={styles.description}>{t("description")}</p>
                 </Reveal>
 
+                <Reveal className={styles.primary}>
+                    <ProjectCard
+                        project={primaryProject}
+                        primary
+                        imageSizes="(max-width: 900px) 100vw, 720px"
+                    />
+                </Reveal>
+
                 <div className={styles.grid}>
-                    {featuredProjects.map((project, index) => (
+                    {otherProjects.map((project, index) => (
                         <Reveal
                             key={project.id}
                             className={styles.cardWrap}
-                            delay={(index % 3) * 0.08}
+                            delay={index * 0.08}
                         >
-                            <ProjectCard project={project} />
+                            <ProjectCard
+                                project={project}
+                                imageSizes="(max-width: 900px) 100vw, 384px"
+                            />
                         </Reveal>
                     ))}
                 </div>
 
-                <div className={styles.actions}>
-                    <Link href="/commercial-projects" className={styles.button}>
-                        {t("viewAll")}
-                        <ArrowRight size={18} />
-                    </Link>
-                </div>
+                <ul className={styles.categories}>
+                    {categories.map((category) => (
+                        <li key={category}>
+                            <Link
+                                href={projectCategoryHrefs[category]}
+                                className={styles.categoryLink}
+                            >
+                                {tPages(`${category}.title`)}
+                                <span className={styles.count}>{counts[category]}</span>
+                                <ArrowRight size={18} />
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     );

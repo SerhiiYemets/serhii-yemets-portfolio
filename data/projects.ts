@@ -1,30 +1,35 @@
-import { ProjectMeta } from "@/types/project";
+import type { ProjectMeta } from "@/types/project";
 
 export const projectsMeta: ProjectMeta[] = [
     {
         id: "1",
         slug: "food-delivery",
         category: "commercial",
-        featured: true,
+        featuredOrder: 1,
         technologies: [
             "Next.js",
             "React",
             "TypeScript",
             "Node.js",
-            "Express.js",
-            "PostgreSQL",
-            "Docker",
+            "Express",
+            "MongoDB",
+            "Mongoose",
+            "Zustand",
+            "TanStack Query",
+            "React Hook Form",
+            "Zod",
+            "CSS Modules",
+            "bcrypt",
+            "Joi",
+            "Celebrate",
         ],
         infrastructure: [
-            "Hetzner Cloud VPS",
-            "Ubuntu Linux",
+            "Hetzner",
             "Nginx",
             "PM2",
-            "Let's Encrypt",
-            "MongoDB",
-            "DNS Configuration",
+            "MongoDB Atlas",
+            "Cloudflare R2",
         ],
-        github: "https://github.com/SerhiiYemets/sushi-blended-express-frontend",
         demo: "https://sushimax.cz/",
         images: ["/images/projects/food-delivery.png"],
     },
@@ -32,7 +37,7 @@ export const projectsMeta: ProjectMeta[] = [
         id: "2",
         slug: "relax-map",
         category: "team",
-        featured: true,
+        featuredOrder: 3,
         technologies: [
             "Next.js",
             "React",
@@ -58,7 +63,7 @@ export const projectsMeta: ProjectMeta[] = [
         id: "3",
         slug: "travel-trucks",
         category: "pet",
-        featured: true,
+        featuredOrder: 4,
         technologies: [
             "Next.js",
             "React",
@@ -76,7 +81,6 @@ export const projectsMeta: ProjectMeta[] = [
         id: "4",
         slug: "notehub",
         category: "pet",
-        featured: true,
         technologies: [
             "Next.js",
             "React",
@@ -95,7 +99,6 @@ export const projectsMeta: ProjectMeta[] = [
         id: "5",
         slug: "yoga-bloom",
         category: "team",
-        featured: true,
         technologies: [
             "HTML5",
             "CSS3",
@@ -114,7 +117,6 @@ export const projectsMeta: ProjectMeta[] = [
         id: "6",
         slug: "furniture-store",
         category: "team",
-        featured: true,
         technologies: [
             "HTML5",
             "CSS3",
@@ -134,7 +136,7 @@ export const projectsMeta: ProjectMeta[] = [
         id: "7",
         slug: "fashion-ecommerce",
         category: "pet",
-        featured: true,
+        featuredOrder: 2,
         technologies: [
             "Next.js",
             "React",

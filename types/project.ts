@@ -13,12 +13,24 @@ export interface ProjectMeta {
     id: string;
     slug: ProjectSlug;
     category: ProjectCategory;
-    featured: boolean;
+    featuredOrder?: number;
     technologies: string[];
     infrastructure?: string[];
     github?: string;
     demo?: string;
     images: string[];
+}
+
+export interface ProjectKeyFact {
+    label: string;
+    value: string;
+}
+
+export interface ProjectCaseStudy {
+    features: string[];
+    contribution: string[];
+    engineering: string[];
+    outcome: string[];
 }
 
 export interface ProjectContent {
@@ -27,12 +39,10 @@ export interface ProjectContent {
     fullDescription: string;
     role: string;
     duration?: string;
-    contribution: string[];
-    responsibilities: string[];
-    businessChallenges?: string[];
-    solutions?: string[];
-    achievements?: string[];
-    lessonsLearned?: string[];
+    keyFacts?: ProjectKeyFact[];
+    caseStudy?: ProjectCaseStudy;
+    contribution?: string[];
+    responsibilities?: string[];
     challenges?: string[];
 }
 

@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowDown, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -46,28 +46,28 @@ export default function Hero() {
                     initial="hidden"
                     animate="show"
                 >
-                    <motion.p className={styles.badge} variants={item}>
+                    <motion.p data-motion className={styles.badge} variants={item}>
                         <span className={styles.dot} />
                         {t("badge")}
                     </motion.p>
 
-                    <motion.p className={styles.label} variants={item}>
+                    <motion.p data-motion className={styles.label} variants={item}>
                         {t("role")}
                     </motion.p>
 
-                    <motion.h1 className={styles.title} variants={item}>
+                    <motion.h1 data-motion className={styles.title} variants={item}>
                         {t("greeting")} <span>Serhii Yemets</span>
                     </motion.h1>
 
-                    <motion.p className={styles.description} variants={item}>
+                    <motion.p data-motion className={styles.description} variants={item}>
                         {t("description")}
                     </motion.p>
 
-                    <motion.div className={styles.actions} variants={item}>
-                        <Link href="/team-projects" className={styles.primaryButton}>
+                    <motion.div data-motion className={styles.actions} variants={item}>
+                        <a href="#projects" className={styles.primaryButton}>
                             {t("viewProjects")}
-                            <ArrowRight size={18} />
-                        </Link>
+                            <ArrowDown size={18} />
+                        </a>
 
                         <Link href="/contact" className={styles.secondaryButton}>
                             <Mail size={18} />
@@ -75,7 +75,7 @@ export default function Hero() {
                         </Link>
                     </motion.div>
 
-                    <motion.div className={styles.directions} variants={item}>
+                    <motion.div data-motion className={styles.directions} variants={item}>
                         <p className={styles.directionsNote}>{t("skillsNote")}</p>
 
                         <dl className={styles.directionsList}>
@@ -90,6 +90,7 @@ export default function Hero() {
                 </motion.div>
 
                 <motion.div
+                    data-motion
                     className={styles.codeCard}
                     initial={
                         prefersReducedMotion

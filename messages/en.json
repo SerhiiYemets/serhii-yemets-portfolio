@@ -123,8 +123,7 @@
     "featuredProjects": {
         "subtitle": "Portfolio",
         "title": "Featured Projects",
-        "description": "A selection of projects that best demonstrate my experience in frontend, backend and full-stack development.",
-        "viewAll": "View All Projects"
+        "description": "A selection of projects that best demonstrate my experience in frontend, backend and full-stack development."
     },
     "projectCategories": {
         "commercial": "Commercial",
@@ -151,18 +150,16 @@
         }
     },
     "projectCard": {
-        "viewProject": "View Project",
-        "featured": "Featured"
+        "viewProject": "View Project"
     },
     "projectDetails": {
         "overview": "Overview",
+        "keyFeatures": "Key Features",
         "myContribution": "My Contribution",
+        "engineering": "Engineering",
+        "outcome": "Outcome",
         "responsibilities": "Responsibilities",
-        "businessChallenges": "Business Challenges",
-        "solutions": "Solutions",
         "infrastructure": "Infrastructure",
-        "achievements": "Achievements",
-        "lessonsLearned": "Lessons Learned",
         "challenges": "Challenges",
         "details": "Project Details",
         "technologies": "Technologies",

@@ -123,8 +123,7 @@
     "featuredProjects": {
         "subtitle": "Портфоліо",
         "title": "Вибрані проєкти",
-        "description": "Добірка проєктів, які найкраще демонструють мій досвід у frontend-, backend- і full-stack-розробці.",
-        "viewAll": "Переглянути всі проєкти"
+        "description": "Добірка проєктів, які найкраще демонструють мій досвід у frontend-, backend- і full-stack-розробці."
     },
     "projectCategories": {
         "commercial": "Комерційний",
@@ -151,18 +150,16 @@
         }
     },
     "projectCard": {
-        "viewProject": "Переглянути проєкт",
-        "featured": "Вибраний"
+        "viewProject": "Переглянути проєкт"
     },
     "projectDetails": {
         "overview": "Огляд",
+        "keyFeatures": "Ключові функції",
         "myContribution": "Мій внесок",
+        "engineering": "Технічна реалізація",
+        "outcome": "Результат",
         "responsibilities": "Обов'язки",
-        "businessChallenges": "Бізнес-виклики",
-        "solutions": "Рішення",
         "infrastructure": "Інфраструктура",
-        "achievements": "Досягнення",
-        "lessonsLearned": "Отримані уроки",
         "challenges": "Виклики",
         "details": "Деталі проєкту",
         "technologies": "Технології",

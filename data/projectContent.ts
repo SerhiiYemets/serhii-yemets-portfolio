@@ -7,55 +7,52 @@ export const projectContent: Record<
 > = {
     en: {
         "food-delivery": {
-            title: "Commercial Food Delivery Platform",
+            title: "SushiMax",
             shortDescription:
-                "Commercial food delivery platform for restaurants in the Czech Republic.",
+                "Commercial online ordering platform with delivery, pickup, customer accounts and restaurant administration.",
             fullDescription:
-                "SushiMax.cz is a production-ready food delivery platform developed for a restaurant in the Czech Republic. The project is actively used by real customers and supports online ordering, delivery management, menu synchronization, and restaurant operations. The application consists of a Next.js frontend and a Node.js backend deployed on a self-managed VPS infrastructure.",
-            role: "Full Stack Developer",
-            duration: "2026 – Present",
-            contribution: [],
-            responsibilities: [
-                "Develop frontend features",
-                "Develop backend REST APIs",
-                "Design database structure",
-                "Implement business logic",
-                "Integrate external services",
-                "Support production environment",
-                "Optimize performance",
+                "SushiMax is an operating ordering platform for two restaurants, in Kolín and Jihlava. Customers browse the menu and place delivery or pickup orders. The restaurants manage orders, menus and content in one system.",
+            role: "Sole Full-Stack Developer",
+            keyFacts: [
+                {
+                    label: "Scope",
+                    value: "Architecture, frontend, backend, deployment and maintenance",
+                },
+                {
+                    label: "Platform",
+                    value: "One platform for two restaurants: Kolín and Jihlava",
+                },
+                {
+                    label: "Integrations",
+                    value: "Poster POS, Brevo, OpenRouteService",
+                },
+                {
+                    label: "Tests, 25 December 2026",
+                    value: "663 passing: 541 backend, 122 frontend",
+                },
             ],
-            businessChallenges: [
-                "Worked directly with two restaurant owners with different business requirements.",
-                "Collected and clarified project requirements.",
-                "Found compromises between business expectations and technical implementation.",
-                "Designed the application architecture from scratch.",
-            ],
-            solutions: [
-                "Integrated Poster POS API.",
-                "Implemented webhook synchronization.",
-                "Built online ordering workflow.",
-                "Developed delivery zones and delivery cost calculation.",
-                "Implemented email notifications.",
-                "Configured production deployment.",
-            ],
-            achievements: [
-                "Successfully launched the platform into production.",
-                "Website is used by real customers.",
-                "Restaurant owners actively use the administration panel.",
-                "Delivered a complete commercial solution from idea to deployment.",
-            ],
-            lessonsLearned: [
-                "Working with real clients.",
-                "Gathering business requirements.",
-                "Designing production-ready architecture.",
-                "Deploying and maintaining Linux servers.",
-                "Supporting a live production application.",
-            ],
-            challenges: [
-                "Production deployment",
-                "Database optimization",
-                "Infrastructure migration",
-            ],
+            caseStudy: {
+                features: [
+                    "Product catalog, cart and checkout for delivery and pickup.",
+                    "Customer accounts with order history.",
+                    "Separate menus and delivery settings for each restaurant.",
+                    "Restaurant administration for orders, menus and content.",
+                ],
+                contribution: [
+                    "Designed the architecture from scratch.",
+                    "Built the frontend, the backend and all integrations.",
+                    "Deployed the platform and maintain it.",
+                ],
+                engineering: [
+                    "Integrations: Poster POS for the restaurant point of sale, Brevo for email notifications, and OpenRouteService, OpenStreetMap and Nominatim for address and delivery calculations.",
+                    "Security: session authentication, password hashing, rate limiting and input validation.",
+                    "Process: Spec-Driven Development, Test-Driven Development and code review with AI-assisted development.",
+                ],
+                outcome: [
+                    "One operating platform serves both restaurants.",
+                    "663 passing automated tests (541 backend, 122 frontend), 25 December 2026.",
+                ],
+            },
         },
         "relax-map": {
             title: "RelaxMap",
@@ -276,55 +273,52 @@ export const projectContent: Record<
     },
     cs: {
         "food-delivery": {
-            title: "Komerční platforma pro rozvoz jídla",
+            title: "SushiMax",
             shortDescription:
-                "Komerční platforma pro rozvoz jídla pro restaurace v České republice.",
+                "Komerční platforma pro online objednávky s rozvozem, osobním odběrem, zákaznickými účty a administrací restaurací.",
             fullDescription:
-                "SushiMax.cz je produkční platforma pro rozvoz jídla vyvinutá pro restauraci v České republice. Projekt aktivně využívají reální zákazníci a podporuje online objednávky, správu rozvozu, synchronizaci menu a provoz restaurace. Aplikace se skládá z frontendu v Next.js a backendu v Node.js nasazených na vlastní spravované VPS infrastruktuře.",
-            role: "Full Stack vývojář",
-            duration: "2026 – současnost",
-            contribution: [],
-            responsibilities: [
-                "Vývoj frontendových funkcí",
-                "Vývoj backendových REST API",
-                "Návrh struktury databáze",
-                "Implementace byznysové logiky",
-                "Integrace externích služeb",
-                "Podpora produkčního prostředí",
-                "Optimalizace výkonu",
+                "SushiMax je provozovaná objednávková platforma pro dvě restaurace, v Kolíně a Jihlavě. Zákazníci si prohlížejí menu a objednávají s rozvozem nebo osobním odběrem. Restaurace spravují objednávky, menu a obsah v jednom systému.",
+            role: "Jediný full-stack vývojář",
+            keyFacts: [
+                {
+                    label: "Rozsah práce",
+                    value: "Architektura, frontend, backend, nasazení a údržba",
+                },
+                {
+                    label: "Platforma",
+                    value: "Jedna platforma pro dvě restaurace: Kolín a Jihlava",
+                },
+                {
+                    label: "Integrace",
+                    value: "Poster POS, Brevo, OpenRouteService",
+                },
+                {
+                    label: "Testy, 25. prosince 2026",
+                    value: "663 úspěšných: 541 backend, 122 frontend",
+                },
             ],
-            businessChallenges: [
-                "Přímá spolupráce se dvěma majiteli restaurací s odlišnými byznysovými požadavky.",
-                "Sběr a upřesnění požadavků na projekt.",
-                "Hledání kompromisů mezi očekáváními byznysu a technickou realizací.",
-                "Návrh architektury aplikace od základu.",
-            ],
-            solutions: [
-                "Integrace Poster POS API.",
-                "Implementace synchronizace přes webhooky.",
-                "Vytvoření procesu online objednávek.",
-                "Vývoj rozvozových zón a výpočtu ceny za dopravu.",
-                "Implementace e-mailových notifikací.",
-                "Nastavení produkčního nasazení.",
-            ],
-            achievements: [
-                "Úspěšné spuštění platformy do produkce.",
-                "Web využívají reální zákazníci.",
-                "Majitelé restaurace aktivně používají administrační panel.",
-                "Dodání kompletního komerčního řešení od nápadu po nasazení.",
-            ],
-            lessonsLearned: [
-                "Spolupráce s reálnými klienty.",
-                "Sběr byznysových požadavků.",
-                "Návrh produkčně připravené architektury.",
-                "Nasazení a správa linuxových serverů.",
-                "Podpora živé produkční aplikace.",
-            ],
-            challenges: [
-                "Produkční nasazení",
-                "Optimalizace databáze",
-                "Migrace infrastruktury",
-            ],
+            caseStudy: {
+                features: [
+                    "Katalog produktů, košík a objednávka s rozvozem nebo osobním odběrem.",
+                    "Zákaznické účty s historií objednávek.",
+                    "Samostatné menu a nastavení rozvozu pro každou restauraci.",
+                    "Administrace restaurací pro objednávky, menu a obsah.",
+                ],
+                contribution: [
+                    "Navrhl jsem architekturu od základu.",
+                    "Vytvořil jsem frontend, backend a všechny integrace.",
+                    "Platformu jsem nasadil a udržuji ji.",
+                ],
+                engineering: [
+                    "Integrace: Poster POS pro pokladní systém restaurací, Brevo pro e-mailová oznámení a OpenRouteService, OpenStreetMap a Nominatim pro práci s adresami a výpočty rozvozu.",
+                    "Bezpečnost: autentizace pomocí relací, hashování hesel, omezení počtu požadavků a validace vstupů.",
+                    "Proces: Spec-Driven Development, Test-Driven Development a code review při vývoji s podporou AI.",
+                ],
+                outcome: [
+                    "Jedna provozovaná platforma slouží oběma restauracím.",
+                    "663 úspěšných automatizovaných testů (541 backend, 122 frontend), 25. prosince 2026.",
+                ],
+            },
         },
         "relax-map": {
             title: "RelaxMap",
@@ -545,55 +539,52 @@ export const projectContent: Record<
     },
     uk: {
         "food-delivery": {
-            title: "Комерційна платформа доставки їжі",
+            title: "SushiMax",
             shortDescription:
-                "Комерційна платформа доставки їжі для ресторанів у Чехії.",
+                "Комерційна платформа онлайн-замовлень з доставкою, самовивозом, обліковими записами клієнтів та адмініструванням ресторанів.",
             fullDescription:
-                "SushiMax.cz — це готова до продакшену платформа доставки їжі, розроблена для ресторану в Чехії. Проєкт активно використовують реальні клієнти; він підтримує онлайн-замовлення, керування доставкою, синхронізацію меню та роботу ресторану. Застосунок складається з фронтенду на Next.js і бекенду на Node.js, розгорнутих на власній VPS-інфраструктурі.",
-            role: "Full Stack розробник",
-            duration: "2026 – дотепер",
-            contribution: [],
-            responsibilities: [
-                "Розробка функціоналу фронтенду",
-                "Розробка бекенд REST API",
-                "Проєктування структури бази даних",
-                "Реалізація бізнес-логіки",
-                "Інтеграція зовнішніх сервісів",
-                "Підтримка продакшн-середовища",
-                "Оптимізація продуктивності",
+                "SushiMax — це діюча платформа замовлень для двох ресторанів, у Коліні та Їглаві. Клієнти переглядають меню та оформлюють замовлення з доставкою або самовивозом. Ресторани керують замовленнями, меню та контентом в одній системі.",
+            role: "Єдиний full-stack розробник",
+            keyFacts: [
+                {
+                    label: "Обсяг роботи",
+                    value: "Архітектура, frontend, backend, розгортання та підтримка",
+                },
+                {
+                    label: "Платформа",
+                    value: "Одна платформа для двох ресторанів: Колін та Їглава",
+                },
+                {
+                    label: "Інтеграції",
+                    value: "Poster POS, Brevo, OpenRouteService",
+                },
+                {
+                    label: "Тести, 25 грудня 2026",
+                    value: "663 успішні: 541 backend, 122 frontend",
+                },
             ],
-            businessChallenges: [
-                "Пряма співпраця з двома власниками ресторанів із різними бізнес-вимогами.",
-                "Збір та уточнення вимог до проєкту.",
-                "Пошук компромісів між очікуваннями бізнесу та технічною реалізацією.",
-                "Проєктування архітектури застосунку з нуля.",
-            ],
-            solutions: [
-                "Інтеграція Poster POS API.",
-                "Реалізація синхронізації через вебхуки.",
-                "Побудова процесу онлайн-замовлень.",
-                "Розробка зон доставки та розрахунку її вартості.",
-                "Реалізація email-сповіщень.",
-                "Налаштування продакшн-розгортання.",
-            ],
-            achievements: [
-                "Успішний запуск платформи у продакшен.",
-                "Сайтом користуються реальні клієнти.",
-                "Власники ресторану активно використовують адміністративну панель.",
-                "Створення повного комерційного рішення від ідеї до розгортання.",
-            ],
-            lessonsLearned: [
-                "Робота з реальними клієнтами.",
-                "Збір бізнес-вимог.",
-                "Проєктування готової до продакшену архітектури.",
-                "Розгортання та підтримка Linux-серверів.",
-                "Підтримка живого продакшн-застосунку.",
-            ],
-            challenges: [
-                "Продакшн-розгортання",
-                "Оптимізація бази даних",
-                "Міграція інфраструктури",
-            ],
+            caseStudy: {
+                features: [
+                    "Каталог товарів, кошик та оформлення замовлення з доставкою або самовивозом.",
+                    "Облікові записи клієнтів з історією замовлень.",
+                    "Окремі меню та налаштування доставки для кожного ресторану.",
+                    "Адміністрування ресторанів: замовлення, меню та контент.",
+                ],
+                contribution: [
+                    "Спроєктував архітектуру з нуля.",
+                    "Створив frontend, backend та всі інтеграції.",
+                    "Розгорнув платформу та підтримую її.",
+                ],
+                engineering: [
+                    "Інтеграції: Poster POS для касової системи ресторанів, Brevo для email-сповіщень, а також OpenRouteService, OpenStreetMap і Nominatim для роботи з адресами та розрахунків доставки.",
+                    "Безпека: сесійна автентифікація, хешування паролів, обмеження частоти запитів і валідація вхідних даних.",
+                    "Процес: Spec-Driven Development, Test-Driven Development та code review під час розробки з підтримкою ШІ.",
+                ],
+                outcome: [
+                    "Одна діюча платформа обслуговує обидва ресторани.",
+                    "663 успішні автоматизовані тести (541 backend, 122 frontend), 25 грудня 2026.",
+                ],
+            },
         },
         "relax-map": {
             title: "RelaxMap",

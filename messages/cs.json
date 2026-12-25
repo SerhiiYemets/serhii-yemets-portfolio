@@ -123,8 +123,7 @@
     "featuredProjects": {
         "subtitle": "Portfolio",
         "title": "Vybrané projekty",
-        "description": "Výběr projektů, které nejlépe ukazují mé zkušenosti s frontendem, backendem a full-stack vývojem.",
-        "viewAll": "Zobrazit všechny projekty"
+        "description": "Výběr projektů, které nejlépe ukazují mé zkušenosti s frontendem, backendem a full-stack vývojem."
     },
     "projectCategories": {
         "commercial": "Komerční",
@@ -151,18 +150,16 @@
         }
     },
     "projectCard": {
-        "viewProject": "Zobrazit projekt",
-        "featured": "Vybraný"
+        "viewProject": "Zobrazit projekt"
     },
     "projectDetails": {
         "overview": "Přehled",
+        "keyFeatures": "Klíčové funkce",
         "myContribution": "Můj přínos",
+        "engineering": "Technické řešení",
+        "outcome": "Výsledek",
         "responsibilities": "Zodpovědnosti",
-        "businessChallenges": "Byznysové výzvy",
-        "solutions": "Řešení",
         "infrastructure": "Infrastruktura",
-        "achievements": "Úspěchy",
-        "lessonsLearned": "Co jsem se naučil",
         "challenges": "Výzvy",
         "details": "Detaily projektu",
         "technologies": "Technologie",

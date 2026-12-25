@@ -4,7 +4,9 @@ import { useTranslations } from "next-intl";
 import clsx from "clsx";
 
 import { Link } from "@/i18n/navigation";
+import { getProjectCover } from "@/lib/projects";
 import { Project } from "@/types/project";
+import TechnicalCover from "@/components/ui/TechnicalCover";
 import styles from "./ProjectCard.module.css";
 
 interface ProjectCardProps {
@@ -19,6 +21,7 @@ export default function ProjectCard({
     imageSizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px",
 }: ProjectCardProps) {
     const t = useTranslations();
+    const cover = getProjectCover(project);
     const keyFacts = primary ? project.keyFacts : undefined;
     const factsId = `${project.slug}-facts`;
 
@@ -29,15 +32,24 @@ export default function ProjectCard({
             aria-label={`${t("projectCard.viewProject")}: ${project.title}`}
             aria-describedby={keyFacts && factsId}
         >
-            <div className={styles.imageWrap}>
-                <Image
-                    src={project.images[0]}
-                    alt={project.title}
-                    fill
-                    quality={90}
-                    sizes={imageSizes}
-                    className={styles.image}
-                />
+            <div
+                className={clsx(
+                    styles.imageWrap,
+                    cover.kind === "technical" && styles.technicalWrap
+                )}
+            >
+                {cover.kind === "image" ? (
+                    <Image
+                        src={cover.src}
+                        alt={project.title}
+                        fill
+                        quality={90}
+                        sizes={imageSizes}
+                        className={styles.image}
+                    />
+                ) : (
+                    <TechnicalCover cover={cover} title={project.title} />
+                )}
 
                 <div className={styles.badges}>
                     <span className={styles.category}>
@@ -59,19 +71,21 @@ export default function ProjectCard({
 
                 <p className={styles.description}>{project.shortDescription}</p>
 
-                <div className={styles.tech}>
-                    {project.technologies.slice(0, 4).map((tech) => (
-                        <span key={tech} className={styles.tag}>
-                            {tech}
-                        </span>
-                    ))}
+                {cover.kind === "image" && (
+                    <div className={styles.tech}>
+                        {project.technologies.slice(0, 4).map((tech) => (
+                            <span key={tech} className={styles.tag}>
+                                {tech}
+                            </span>
+                        ))}
 
-                    {project.technologies.length > 4 && (
-                        <span className={styles.tagMore}>
-                            +{project.technologies.length - 4}
-                        </span>
-                    )}
-                </div>
+                        {project.technologies.length > 4 && (
+                            <span className={styles.tagMore}>
+                                +{project.technologies.length - 4}
+                            </span>
+                        )}
+                    </div>
+                )}
 
                 <span className={styles.cta}>
                     {t("projectCard.viewProject")}

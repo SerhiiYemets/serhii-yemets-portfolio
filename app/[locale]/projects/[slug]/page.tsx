@@ -9,8 +9,13 @@ import { routing } from "@/i18n/routing";
 import { ensureLocale } from "@/i18n/locale";
 import { buildAlternates } from "@/i18n/metadata";
 import { projectsMeta } from "@/data/projects";
-import { getLocalizedProject, projectCategoryHrefs } from "@/lib/projects";
+import {
+    getLocalizedProject,
+    getProjectCover,
+    projectCategoryHrefs,
+} from "@/lib/projects";
 import Reveal from "@/components/ui/Reveal";
+import TechnicalCover from "@/components/ui/TechnicalCover";
 import { GitHubIcon } from "@/components/ui/icons";
 import TrackedLink from "@/components/analytics/TrackedLink";
 import TrackProjectView from "@/components/analytics/TrackProjectView";
@@ -41,6 +46,8 @@ export async function generateMetadata({
         return { title: t("title") };
     }
 
+    const cover = getProjectCover(project);
+
     return {
         title: project.title,
         description: project.shortDescription,
@@ -48,7 +55,7 @@ export async function generateMetadata({
         openGraph: {
             title: project.title,
             description: project.shortDescription,
-            images: project.images.length ? [{ url: project.images[0] }] : undefined,
+            images: [{ url: cover.kind === "image" ? cover.src : "/og-image.png" }],
         },
     };
 }
@@ -68,7 +75,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     const tCategory = await getTranslations("projectCategories");
     const tPages = await getTranslations("projectsPages");
 
-    const gallery = project.images.slice(1);
+    const cover = getProjectCover(project);
+    const gallery = project.images?.slice(1) ?? [];
     const hasLinks = Boolean(project.github || project.demo);
     const { caseStudy } = project;
     const caseStudyBlocks = caseStudy
@@ -76,8 +84,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               { title: t("keyFeatures"), items: caseStudy.features },
               { title: t("myContribution"), items: caseStudy.contribution },
               { title: t("engineering"), items: caseStudy.engineering },
-              { title: t("outcome"), items: caseStudy.outcome },
-          ]
+              { title: t("outcome"), items: caseStudy.outcome ?? [] },
+          ].filter(({ items }) => items.length > 0)
         : [];
 
     return (
@@ -133,16 +141,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     )}
                 </Reveal>
 
-                <Reveal className={styles.hero} delay={0.05}>
-                    <Image
-                        src={project.images[0]}
-                        alt={project.title}
-                        fill
-                        preload
-                        quality={90}
-                        sizes="(max-width: 1080px) 100vw, 1040px"
-                        className={styles.heroImage}
-                    />
+                <Reveal
+                    className={
+                        cover.kind === "image" ? styles.hero : styles.technicalHero
+                    }
+                    delay={0.05}
+                >
+                    {cover.kind === "image" ? (
+                        <Image
+                            src={cover.src}
+                            alt={project.title}
+                            fill
+                            preload
+                            quality={90}
+                            sizes="(max-width: 1080px) 100vw, 1040px"
+                            className={styles.heroImage}
+                        />
+                    ) : (
+                        <TechnicalCover cover={cover} title={project.title} />
+                    )}
                 </Reveal>
 
                 <div className={styles.layout}>
@@ -229,16 +246,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             </dl>
                         </div>
 
-                        <div className={styles.card}>
-                            <h3 className={styles.cardTitle}>{t("technologies")}</h3>
-                            <div className={styles.tags}>
-                                {project.technologies.map((tech) => (
-                                    <span key={tech} className={styles.tag}>
-                                        {tech}
-                                    </span>
-                                ))}
+                        {project.technologies.length > 0 && (
+                            <div className={styles.card}>
+                                <h3 className={styles.cardTitle}>{t("technologies")}</h3>
+                                <div className={styles.tags}>
+                                    {project.technologies.map((tech) => (
+                                        <span key={tech} className={styles.tag}>
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+                        )}
 
                         {project.infrastructure && (
                             <div className={styles.card}>

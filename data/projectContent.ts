@@ -270,6 +270,126 @@ export const projectContent: Record<
                 "Creating the cart on the server and passing the user to Shopify Checkout",
             ],
         },
+        "weather-api": {
+            title: "Weather API",
+            shortDescription:
+                "REST API that returns the current temperature for a city by its name.",
+            fullDescription:
+                "Weather API is a backend project with one clear task. A client sends a city name, and the API finds the city and returns its current temperature. The data comes from the Open-Meteo Geocoding and Forecast APIs.",
+            role: "Backend Developer",
+            caseStudy: {
+                features: [
+                    "Current temperature by city name through GET /weather?city=<name>.",
+                    "City search and weather data from Open-Meteo.",
+                    "In-memory cache with a 10-minute lifetime and normalized keys.",
+                    "One error format for all failed requests.",
+                ],
+                contribution: [
+                    "Built the API in TypeScript with strict mode and ES modules.",
+                    "Separated the application, the cache, the API client and the entry point.",
+                    "Wrote automated tests that run without network access.",
+                ],
+                engineering: [
+                    "Error handling: 400 for a missing or empty city name, 404 for an unknown city and 502 for external API failures.",
+                    "External requests stop after a 5-second timeout.",
+                    "Tests cover successful requests, validation errors, unknown cities, external service errors and cache hits.",
+                ],
+            },
+        },
+        "watch-next": {
+            title: "WatchNext",
+            shortDescription:
+                "Catalog web application based on a public API, with search, light and dark themes and a details view.",
+            fullDescription:
+                "WatchNext is a frontend project where visitors browse a catalog, search it and open details in a modal window. It is my first practical project in the GoIT training in AI-assisted development.",
+            role: "Frontend Developer",
+            coverHighlights: [
+                "Catalog",
+                "Search",
+                "Light and dark themes",
+                "Details",
+            ],
+            caseStudy: {
+                features: [
+                    "Catalog based on data from a public API.",
+                    "Search in the catalog.",
+                    "Switching between light and dark themes.",
+                    "Modal window with details.",
+                ],
+                contribution: [
+                    "Planned the work in Claude Code Plan Mode.",
+                    "Delivered the application in four incremental features.",
+                    "Reviewed the code and verified the result in the browser.",
+                ],
+                engineering: [
+                    "Changes were made in atomic commits.",
+                    "Process notes are kept in NOTES.md in the repository.",
+                    "Tools: Claude Code, GitHub and Vercel.",
+                ],
+                outcome: [
+                    "The mentor accepted the project on the first submission.",
+                ],
+            },
+        },
+        "inventory-api": {
+            title: "Inventory API",
+            shortDescription:
+                "REST API for managing products and stock movements with an immutable movement history.",
+            fullDescription:
+                "Inventory API is a backend project for inventory management. It stores products, records stock receipts and withdrawals, and keeps an immutable movement history. The project is accepted coursework and has no user interface.",
+            role: "Backend Developer",
+            caseStudy: {
+                features: [
+                    "Authentication and user creation from the command line.",
+                    "Products with unique SKUs.",
+                    "Stock receipts and withdrawals that never make the stock negative.",
+                    "Immutable movement history with cursor pagination.",
+                ],
+                contribution: [
+                    "Modelled the domain and wrote the specification.",
+                    "Built the API, the command-line tool and the database migrations.",
+                    "Wrote automated tests for the API and the command line.",
+                ],
+                engineering: [
+                    "Quantities are stored as integers to keep them precise.",
+                    "Database transactions and concurrency handling protect the stock data.",
+                    "Process: Spec-Driven Development and Test-Driven Development.",
+                ],
+                outcome: [
+                    "The mentor accepted the coursework on 23 December 2026.",
+                    "Reported result: 401 passing tests across 16 files.",
+                ],
+            },
+        },
+        "mediateka-api": {
+            title: "Mediateka API",
+            shortDescription:
+                "Media catalog REST API extended with documented endpoints, rating-based sorting and media-type filtering.",
+            fullDescription:
+                "Mediateka API is a backend project that extends an existing media catalog API. The new version adds sorting by rating, filtering by media type and documentation for the endpoints. The project has no user interface.",
+            role: "Backend Developer",
+            caseStudy: {
+                features: [
+                    "Sorting of the catalog by rating.",
+                    "Filtering by media type.",
+                    "Endpoint documentation in OpenAPI and Swagger UI.",
+                ],
+                contribution: [
+                    "Extended the existing API with the new sorting and filtering.",
+                    "Described the API contracts in OpenAPI.",
+                    "Wrote specifications and automated tests.",
+                ],
+                engineering: [
+                    "Zod validates the input data.",
+                    "Prisma connects the API to the SQLite database.",
+                    "Specifications and code review were part of the process.",
+                ],
+                outcome: [
+                    "Completed on 18 December 2026.",
+                    "Reported result: 75 passing tests across four files.",
+                ],
+            },
+        },
     },
     cs: {
         "food-delivery": {
@@ -536,6 +656,126 @@ export const projectContent: Record<
                 "Vytvoření košíku na serveru a předání uživatele do Shopify Checkout",
             ],
         },
+        "weather-api": {
+            title: "Weather API",
+            shortDescription:
+                "REST API, které podle názvu města vrací aktuální teplotu.",
+            fullDescription:
+                "Weather API je backendový projekt s jedním jasným úkolem. Klient pošle název města, API město vyhledá a vrátí jeho aktuální teplotu. Data pocházejí z Open-Meteo Geocoding API a Forecast API.",
+            role: "Backend vývojář",
+            caseStudy: {
+                features: [
+                    "Aktuální teplota podle názvu města přes GET /weather?city=<name>.",
+                    "Vyhledání města a údaje o počasí z Open-Meteo.",
+                    "Mezipaměť v operační paměti s platností 10 minut a normalizovanými klíči.",
+                    "Jednotný formát chyb pro všechny neúspěšné požadavky.",
+                ],
+                contribution: [
+                    "Vytvořil jsem API v TypeScriptu se striktním režimem a ES moduly.",
+                    "Oddělil jsem aplikaci, mezipaměť, klienta API a vstupní bod.",
+                    "Napsal jsem automatizované testy, které běží bez přístupu k síti.",
+                ],
+                engineering: [
+                    "Zpracování chyb: 400 pro chybějící nebo prázdný název města, 404 pro neznámé město a 502 pro selhání externího API.",
+                    "Externí požadavky mají časový limit 5 sekund.",
+                    "Testy pokrývají úspěšné požadavky, validační chyby, neznámá města, chyby externí služby a načtení z mezipaměti.",
+                ],
+            },
+        },
+        "watch-next": {
+            title: "WatchNext",
+            shortDescription:
+                "Webová aplikace s katalogem z veřejného API, vyhledáváním, světlým a tmavým motivem a zobrazením detailů.",
+            fullDescription:
+                "WatchNext je frontendový projekt, ve kterém návštěvníci procházejí katalog, vyhledávají v něm a otevírají detaily v modálním okně. Je to můj první praktický projekt v kurzu GoIT zaměřeném na vývoj s podporou AI.",
+            role: "Frontend vývojář",
+            coverHighlights: [
+                "Katalog",
+                "Vyhledávání",
+                "Světlý a tmavý motiv",
+                "Detaily",
+            ],
+            caseStudy: {
+                features: [
+                    "Katalog založený na datech z veřejného API.",
+                    "Vyhledávání v katalogu.",
+                    "Přepínání mezi světlým a tmavým motivem.",
+                    "Modální okno s detaily.",
+                ],
+                contribution: [
+                    "Práci jsem naplánoval v režimu Plan Mode v Claude Code.",
+                    "Aplikaci jsem vyvíjel postupně: čtyři funkce jednu po druhé.",
+                    "Zkontroloval jsem kód a ověřil výsledek v prohlížeči.",
+                ],
+                engineering: [
+                    "Změny jsem ukládal v atomických commitech.",
+                    "Poznámky k procesu jsou v souboru NOTES.md v repozitáři.",
+                    "Nástroje: Claude Code, GitHub a Vercel.",
+                ],
+                outcome: [
+                    "Mentor přijal projekt při prvním odevzdání.",
+                ],
+            },
+        },
+        "inventory-api": {
+            title: "Inventory API",
+            shortDescription:
+                "REST API pro správu produktů a skladových pohybů s neměnnou historií pohybů.",
+            fullDescription:
+                "Inventory API je backendový projekt pro správu skladu. Ukládá produkty, zaznamenává příjem a výdej zboží a uchovává neměnnou historii pohybů. Projekt je přijatá kurzová práce a nemá uživatelské rozhraní.",
+            role: "Backend vývojář",
+            caseStudy: {
+                features: [
+                    "Autentizace a vytváření uživatelů z příkazové řádky.",
+                    "Produkty s jedinečným SKU.",
+                    "Příjem a výdej zboží, při kterých stav skladu nikdy neklesne pod nulu.",
+                    "Neměnná historie pohybů s kurzorovým stránkováním.",
+                ],
+                contribution: [
+                    "Navrhl jsem doménový model a napsal specifikaci.",
+                    "Vytvořil jsem API, nástroj pro příkazovou řádku a databázové migrace.",
+                    "Napsal jsem automatizované testy pro API i příkazovou řádku.",
+                ],
+                engineering: [
+                    "Množství se ukládá jako celé číslo, aby zůstalo přesné.",
+                    "Databázové transakce a ošetření souběžných operací chrání skladová data.",
+                    "Proces: Spec-Driven Development a Test-Driven Development.",
+                ],
+                outcome: [
+                    "Mentor přijal kurzovou práci 23. prosince 2026.",
+                    "Vykázaný výsledek: 401 úspěšných testů v 16 souborech.",
+                ],
+            },
+        },
+        "mediateka-api": {
+            title: "Mediateka API",
+            shortDescription:
+                "REST API katalogu médií rozšířené o zdokumentované endpointy, řazení podle hodnocení a filtrování podle typu média.",
+            fullDescription:
+                "Mediateka API je backendový projekt, který rozšiřuje existující API katalogu médií. Nová verze přidává řazení podle hodnocení, filtrování podle typu média a dokumentaci endpointů. Projekt nemá uživatelské rozhraní.",
+            role: "Backend vývojář",
+            caseStudy: {
+                features: [
+                    "Řazení katalogu podle hodnocení.",
+                    "Filtrování podle typu média.",
+                    "Dokumentace endpointů v OpenAPI a Swagger UI.",
+                ],
+                contribution: [
+                    "Rozšířil jsem existující API o nové řazení a filtrování.",
+                    "Popsal jsem kontrakty API v OpenAPI.",
+                    "Napsal jsem specifikace a automatizované testy.",
+                ],
+                engineering: [
+                    "Zod validuje vstupní data.",
+                    "Prisma propojuje API s databází SQLite.",
+                    "Součástí procesu byly specifikace a code review.",
+                ],
+                outcome: [
+                    "Dokončeno 18. prosince 2026.",
+                    "Vykázaný výsledek: 75 úspěšných testů ve čtyřech souborech.",
+                ],
+            },
+        },
     },
     uk: {
         "food-delivery": {
@@ -801,6 +1041,126 @@ export const projectContent: Record<
                 "Зіставлення варіантів товару з обраними опціями",
                 "Створення кошика на сервері та перенаправлення користувача до Shopify Checkout",
             ],
+        },
+        "weather-api": {
+            title: "Weather API",
+            shortDescription:
+                "REST API, яке повертає поточну температуру за назвою міста.",
+            fullDescription:
+                "Weather API — це backend-проєкт з одним чітким завданням. Клієнт надсилає назву міста, а API знаходить місто та повертає його поточну температуру. Дані надходять з Open-Meteo Geocoding API та Forecast API.",
+            role: "Backend-розробник",
+            caseStudy: {
+                features: [
+                    "Поточна температура за назвою міста через GET /weather?city=<name>.",
+                    "Пошук міста та дані про погоду з Open-Meteo.",
+                    "Кеш в оперативній пам'яті з терміном дії 10 хвилин і нормалізованими ключами.",
+                    "Єдиний формат помилок для всіх невдалих запитів.",
+                ],
+                contribution: [
+                    "Створив API на TypeScript зі строгим режимом та ES-модулями.",
+                    "Розділив застосунок, кеш, клієнт API та точку входу.",
+                    "Написав автоматизовані тести, які працюють без доступу до мережі.",
+                ],
+                engineering: [
+                    "Обробка помилок: 400 для відсутньої або порожньої назви міста, 404 для невідомого міста та 502 для збоїв зовнішнього API.",
+                    "Зовнішні запити припиняються після 5 секунд очікування.",
+                    "Тести охоплюють успішні запити, помилки валідації, невідомі міста, помилки зовнішнього сервісу та отримання даних з кешу.",
+                ],
+            },
+        },
+        "watch-next": {
+            title: "WatchNext",
+            shortDescription:
+                "Вебзастосунок з каталогом на основі публічного API, пошуком, світлою й темною темами та переглядом деталей.",
+            fullDescription:
+                "WatchNext — це frontend-проєкт, у якому відвідувачі переглядають каталог, шукають у ньому та відкривають деталі в модальному вікні. Це мій перший практичний проєкт у межах навчання GoIT з розробки з підтримкою ШІ.",
+            role: "Frontend-розробник",
+            coverHighlights: [
+                "Каталог",
+                "Пошук",
+                "Світла й темна теми",
+                "Деталі",
+            ],
+            caseStudy: {
+                features: [
+                    "Каталог на основі даних з публічного API.",
+                    "Пошук у каталозі.",
+                    "Перемикання між світлою й темною темами.",
+                    "Модальне вікно з деталями.",
+                ],
+                contribution: [
+                    "Спланував роботу в режимі Plan Mode у Claude Code.",
+                    "Реалізував застосунок поетапно: чотири функції одна за одною.",
+                    "Провів code review та перевірив результат у браузері.",
+                ],
+                engineering: [
+                    "Зміни зафіксовано атомарними комітами.",
+                    "Нотатки про процес зберігаються у файлі NOTES.md у репозиторії.",
+                    "Інструменти: Claude Code, GitHub і Vercel.",
+                ],
+                outcome: [
+                    "Ментор прийняв проєкт з першої спроби.",
+                ],
+            },
+        },
+        "inventory-api": {
+            title: "Inventory API",
+            shortDescription:
+                "REST API для керування товарами та рухом запасів з незмінною історією операцій.",
+            fullDescription:
+                "Inventory API — це backend-проєкт для складського обліку. Він зберігає товари, фіксує надходження та списання і зберігає незмінну історію операцій. Проєкт є прийнятою курсовою роботою та не має інтерфейсу користувача.",
+            role: "Backend-розробник",
+            caseStudy: {
+                features: [
+                    "Автентифікація та створення користувачів з командного рядка.",
+                    "Товари з унікальними SKU.",
+                    "Надходження та списання, за яких залишок ніколи не стає від'ємним.",
+                    "Незмінна історія операцій з курсорною пагінацією.",
+                ],
+                contribution: [
+                    "Спроєктував доменну модель і написав специфікацію.",
+                    "Створив API, інструмент командного рядка та міграції бази даних.",
+                    "Написав автоматизовані тести для API та командного рядка.",
+                ],
+                engineering: [
+                    "Кількість зберігається як ціле число, щоб залишатися точною.",
+                    "Транзакції бази даних та обробка одночасних операцій захищають дані про запаси.",
+                    "Процес: Spec-Driven Development і Test-Driven Development.",
+                ],
+                outcome: [
+                    "Ментор прийняв курсову роботу 23 грудня 2026.",
+                    "Зафіксований результат: 401 успішний тест у 16 файлах.",
+                ],
+            },
+        },
+        "mediateka-api": {
+            title: "Mediateka API",
+            shortDescription:
+                "REST API медіакаталогу, розширене задокументованими ендпоінтами, сортуванням за рейтингом і фільтрацією за типом медіа.",
+            fullDescription:
+                "Mediateka API — це backend-проєкт, який розширює наявне API медіакаталогу. Нова версія додає сортування за рейтингом, фільтрацію за типом медіа та документацію ендпоінтів. Проєкт не має інтерфейсу користувача.",
+            role: "Backend-розробник",
+            caseStudy: {
+                features: [
+                    "Сортування каталогу за рейтингом.",
+                    "Фільтрація за типом медіа.",
+                    "Документація ендпоінтів в OpenAPI та Swagger UI.",
+                ],
+                contribution: [
+                    "Розширив наявне API новим сортуванням і фільтрацією.",
+                    "Описав контракти API в OpenAPI.",
+                    "Написав специфікації та автоматизовані тести.",
+                ],
+                engineering: [
+                    "Zod валідує вхідні дані.",
+                    "Prisma з'єднує API з базою даних SQLite.",
+                    "Специфікації та code review були частиною процесу.",
+                ],
+                outcome: [
+                    "Завершено 18 грудня 2026.",
+                    "Зафіксований результат: 75 успішних тестів у чотирьох файлах.",
+                ],
+            },
         },
     },
 };

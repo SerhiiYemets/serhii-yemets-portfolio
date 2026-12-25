@@ -1,7 +1,7 @@
 import { projectsMeta } from "@/data/projects";
 import { projectContent } from "@/data/projectContent";
 import type { Locale } from "@/i18n/routing";
-import type { Project, ProjectCategory } from "@/types/project";
+import type { Project, ProjectCategory, ProjectCover } from "@/types/project";
 
 export const projectCategoryHrefs: Record<ProjectCategory, string> = {
     commercial: "/commercial-projects",
@@ -56,4 +56,23 @@ export function getProjectCounts(): Record<ProjectCategory, number> {
     }
 
     return counts;
+}
+
+const COVER_ITEMS_LIMIT = 5;
+
+export function getProjectCover(project: Project): ProjectCover {
+    if (project.technicalCover) {
+        const { motif, endpoints = [] } = project.technicalCover;
+
+        return {
+            kind: "technical",
+            motif,
+            endpoints,
+            items:
+                project.coverHighlights ??
+                project.technologies.slice(0, COVER_ITEMS_LIMIT),
+        };
+    }
+
+    return { kind: "image", src: project.images[0] };
 }

@@ -91,6 +91,37 @@
             "ctaButton": "Get in touch"
         }
     },
+    "achievements": {
+        "subtitle": "Education",
+        "title": "Education & Achievements",
+        "figures": {
+            "hours": {
+                "value": "872",
+                "label": "hours"
+            },
+            "teamProjects": {
+                "value": "3",
+                "label": "team projects"
+            },
+            "tasks": {
+                "value": "10/10",
+                "label": "practical tasks"
+            },
+            "place": {
+                "value": "6th of 64",
+                "label": "participants at completion"
+            }
+        },
+        "details": {
+            "goit": "Completed in 2026 · Certificate ID 44\u00a0457",
+            "awsChallenge": "September 2026"
+        },
+        "topics": {
+            "goit": "Program topics",
+            "awsChallenge": "Key AWS topics"
+        },
+        "certificate": "View certificate"
+    },
     "techStack": {
         "subtitle": "Tech Stack",
         "title": "Skills and Experience",

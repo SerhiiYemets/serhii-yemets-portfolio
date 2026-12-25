@@ -91,6 +91,37 @@
             "ctaButton": "Ozvěte se"
         }
     },
+    "achievements": {
+        "subtitle": "Vzdělání",
+        "title": "Vzdělání a úspěchy",
+        "figures": {
+            "hours": {
+                "value": "872",
+                "label": "hodin"
+            },
+            "teamProjects": {
+                "value": "3",
+                "label": "týmové projekty"
+            },
+            "tasks": {
+                "value": "10/10",
+                "label": "praktických úkolů"
+            },
+            "place": {
+                "value": "6. místo z 64",
+                "label": "účastníků v době dokončení"
+            }
+        },
+        "details": {
+            "goit": "Dokončeno v roce 2026 · ID certifikátu 44\u00a0457",
+            "awsChallenge": "Září 2026"
+        },
+        "topics": {
+            "goit": "Témata programu",
+            "awsChallenge": "Hlavní témata AWS"
+        },
+        "certificate": "Zobrazit certifikát"
+    },
     "techStack": {
         "subtitle": "Tech Stack",
         "title": "Dovednosti a zkušenosti",

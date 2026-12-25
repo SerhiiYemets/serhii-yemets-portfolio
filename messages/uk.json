@@ -91,6 +91,37 @@
             "ctaButton": "Зв'язатися"
         }
     },
+    "achievements": {
+        "subtitle": "Освіта",
+        "title": "Освіта та досягнення",
+        "figures": {
+            "hours": {
+                "value": "872",
+                "label": "години"
+            },
+            "teamProjects": {
+                "value": "3",
+                "label": "командні проєкти"
+            },
+            "tasks": {
+                "value": "10/10",
+                "label": "практичних завдань"
+            },
+            "place": {
+                "value": "6-те місце з 64",
+                "label": "учасників на момент завершення"
+            }
+        },
+        "details": {
+            "goit": "Завершено у 2026 році · ID сертифіката 44\u00a0457",
+            "awsChallenge": "Вересень 2026"
+        },
+        "topics": {
+            "goit": "Теми програми",
+            "awsChallenge": "Основні теми AWS"
+        },
+        "certificate": "Переглянути сертифікат"
+    },
     "techStack": {
         "subtitle": "Tech Stack",
         "title": "Навички та досвід",

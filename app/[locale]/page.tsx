@@ -6,6 +6,7 @@ import VideoIntroduction from "@/components/sections/VideoIntroduction";
 import TechStack from "@/components/sections/TechStack";
 import FeaturedProjects from "@/components/sections/FeaturedProjects";
 import About from "@/components/sections/About";
+import Achievements from "@/components/sections/Achievements";
 
 export default async function Home({
     params,
@@ -21,6 +22,7 @@ export default async function Home({
             <FeaturedProjects />
             <TechStack />
             <About />
+            <Achievements />
             <VideoIntroduction />
         </>
     );

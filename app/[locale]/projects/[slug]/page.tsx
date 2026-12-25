@@ -76,14 +76,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     const gallery = project.images?.slice(1) ?? [];
     const hasLinks = Boolean(project.github || project.demo);
     const { caseStudy } = project;
-    const caseStudyBlocks = caseStudy
-        ? [
-              { title: t("keyFeatures"), items: caseStudy.features },
-              { title: t("myContribution"), items: caseStudy.contribution },
-              { title: t("engineering"), items: caseStudy.engineering },
-              { title: t("outcome"), items: caseStudy.outcome ?? [] },
-          ].filter(({ items }) => items.length > 0)
-        : [];
+    const caseStudyBlocks = [
+        { title: t("keyFeatures"), items: caseStudy.features },
+        { title: t("myContribution"), items: caseStudy.contribution },
+        { title: t("engineering"), items: caseStudy.engineering },
+        { title: t("outcome"), items: caseStudy.outcome ?? [] },
+    ].filter(({ items }) => items.length > 0);
 
     return (
         <article className={styles.page}>
@@ -178,45 +176,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                                 </ul>
                             </Reveal>
                         ))}
-
-                        {project.contribution && (
-                            <Reveal className={styles.block}>
-                                <h2 className={styles.blockTitle}>{t("myContribution")}</h2>
-                                <div className={styles.tags}>
-                                    {project.contribution.map((item) => (
-                                        <span key={item} className={styles.tag}>
-                                            {item}
-                                        </span>
-                                    ))}
-                                </div>
-                            </Reveal>
-                        )}
-
-                        {project.responsibilities && (
-                            <Reveal className={styles.block}>
-                                <h2 className={styles.blockTitle}>{t("responsibilities")}</h2>
-                                <ul className={styles.timeline}>
-                                    {project.responsibilities.map((item) => (
-                                        <li key={item} className={styles.timelineItem}>
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </Reveal>
-                        )}
-
-                        {project.challenges && project.challenges.length > 0 && (
-                            <Reveal className={styles.block}>
-                                <h2 className={styles.blockTitle}>{t("challenges")}</h2>
-                                <ul className={styles.timeline}>
-                                    {project.challenges.map((item) => (
-                                        <li key={item} className={styles.timelineItem}>
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </Reveal>
-                        )}
                     </div>
 
                     <aside className={styles.sidebar}>

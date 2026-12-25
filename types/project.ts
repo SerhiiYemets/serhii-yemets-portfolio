@@ -55,10 +55,7 @@ export interface ProjectContent {
     duration?: string;
     keyFacts?: ProjectKeyFact[];
     coverHighlights?: string[];
-    caseStudy?: ProjectCaseStudy;
-    contribution?: string[];
-    responsibilities?: string[];
-    challenges?: string[];
+    caseStudy: ProjectCaseStudy;
 }
 
 export interface TechnicalProjectCover {

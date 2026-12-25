@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 
+import { ensureLocale } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import styles from "./not-found.module.css";
+
+interface NotFoundMetadataProps {
+    params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({
+    params,
+}: NotFoundMetadataProps): Promise<Metadata> {
+    const locale = ensureLocale((await params).locale);
+    const t = await getTranslations({ locale, namespace: "errors.notFound" });
+
+    return { title: t("title") };
+}
 
 export default async function NotFound() {
     const t = await getTranslations("errors.notFound");

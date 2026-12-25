@@ -25,8 +25,8 @@
 
 .title {
     color: var(--color-text);
-    font-size: clamp(30px, 4.5vw, 48px);
-    line-height: 1.12;
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.1;
 }
 
 .link {

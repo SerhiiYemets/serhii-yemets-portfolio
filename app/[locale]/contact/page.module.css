@@ -192,6 +192,10 @@
         gap: 20px;
     }
 
+    .emailValue {
+        font-size: clamp(14px, calc(7vw - 8.4px), 18px);
+    }
+
     .emailButton {
         width: 100%;
         justify-content: center;

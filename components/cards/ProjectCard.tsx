@@ -13,12 +13,14 @@ interface ProjectCardProps {
     project: Project;
     primary?: boolean;
     imageSizes?: string;
+    headingLevel?: "h2" | "h3";
 }
 
 export default function ProjectCard({
     project,
     primary = false,
     imageSizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px",
+    headingLevel: Heading = "h3",
 }: ProjectCardProps) {
     const t = useTranslations();
     const cover = getProjectCover(project);
@@ -67,7 +69,7 @@ export default function ProjectCard({
                     )}
                 </div>
 
-                <h3 className={styles.title}>{project.title}</h3>
+                <Heading className={styles.title}>{project.title}</Heading>
 
                 <p className={styles.description}>{project.shortDescription}</p>
 

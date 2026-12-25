@@ -32,7 +32,7 @@ export default function ProjectsList({ category, projects }: ProjectsListProps) 
                                 className={styles.cardWrap}
                                 delay={(index % 3) * 0.08}
                             >
-                                <ProjectCard project={project} />
+                                <ProjectCard project={project} headingLevel="h2" />
                             </Reveal>
                         ))}
                     </div>

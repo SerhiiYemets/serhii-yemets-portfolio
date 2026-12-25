@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -10,6 +11,12 @@ import Footer from "@/components/layout/Footer";
 import "../globals.css";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
+
+const inter = Inter({
+    subsets: ["latin", "latin-ext", "cyrillic"],
+    display: "swap",
+    variable: "--font-inter",
+});
 
 interface LocaleLayoutProps {
     children: React.ReactNode;
@@ -86,7 +93,7 @@ export default async function LocaleLayout({
     setRequestLocale(locale);
 
     return (
-        <html lang={locale}>
+        <html lang={locale} className={inter.variable}>
             <body>
                 <NextIntlClientProvider>
                     <Header />

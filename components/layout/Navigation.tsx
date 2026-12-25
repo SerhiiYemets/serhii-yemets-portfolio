@@ -9,10 +9,10 @@ import styles from "./Navigation.module.css";
 
 export default function Navigation() {
     const pathname = usePathname();
-    const t = useTranslations("navigation");
+    const t = useTranslations();
 
     return (
-        <nav className={styles.navigation}>
+        <nav className={styles.navigation} aria-label={t("common.menuLabel")}>
             <ul className={styles.list}>
                 {navigation.map(({ key, href }) => (
                     <li key={href}>
@@ -21,7 +21,7 @@ export default function Navigation() {
                             className={clsx(styles.link, pathname === href && styles.active)}
                             aria-current={pathname === href ? "page" : undefined}
                         >
-                            {t(key)}
+                            {t(`navigation.${key}`)}
                         </Link>
                     </li>
                 ))}

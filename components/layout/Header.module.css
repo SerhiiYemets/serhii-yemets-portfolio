@@ -8,15 +8,12 @@
 
     transition:
         background var(--transition),
-        border-color var(--transition),
-        backdrop-filter var(--transition);
+        border-color var(--transition);
 }
 
 .scrolled {
     border-bottom-color: var(--color-border);
-    background: rgba(11, 15, 25, 0.72);
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    background: var(--color-bg);
 }
 
 .container {
@@ -62,8 +59,9 @@
     align-items: center;
     justify-content: center;
 
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
 
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -81,12 +79,11 @@
 
 .mobileMenu {
     display: none;
-    overflow: hidden;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
 
     border-bottom: 1px solid var(--color-border);
-    background: rgba(11, 15, 25, 0.96);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: var(--color-bg);
 }
 
 .mobileList {
@@ -124,7 +121,11 @@
     color: var(--color-accent);
 }
 
-@media (max-width: 768px) {
+.mobileMenu .menuSwitcher {
+    display: none;
+}
+
+@media (max-width: 1024px) {
     .menuButton {
         display: inline-flex;
     }
@@ -132,6 +133,23 @@
     .mobileMenuOpen {
         display: block;
         animation: slideDown 0.25s var(--ease);
+    }
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 359px) {
+    .actions .switcher {
+        display: none;
+    }
+
+    .mobileMenu .menuSwitcher {
+        display: inline-flex;
+        margin: 0 24px 24px;
     }
 }
 

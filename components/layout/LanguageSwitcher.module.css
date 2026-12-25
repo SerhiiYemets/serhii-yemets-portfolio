@@ -41,15 +41,14 @@
     color: #ffffff;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .switcher {
         gap: 1px;
         padding: 2px;
     }
 
     .option {
-        min-width: 30px;
-        padding: 5px 7px;
-        font-size: 12px;
+        min-width: 44px;
+        min-height: 44px;
     }
 }

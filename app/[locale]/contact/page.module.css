@@ -108,10 +108,12 @@
 
 .channelWrap {
     display: grid;
+    min-width: 0;
 }
 
 .channel {
     display: flex;
+    min-width: 0;
     align-items: center;
     gap: 16px;
 

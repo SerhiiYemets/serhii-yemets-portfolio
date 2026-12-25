@@ -23,7 +23,7 @@
             "description": "Collaborative projects developed as part of a team."
         },
         "pet": {
-            "title": "Pet Projects",
+            "title": "Personal Projects",
             "description": "Personal projects created to learn, experiment, and improve my skills."
         }
     },
@@ -31,7 +31,7 @@
         "about": "About",
         "commercial": "Commercial Projects",
         "team": "Team Projects",
-        "pet": "Pet Projects",
+        "pet": "Personal Projects",
         "contact": "Contact"
     },
     "languageSwitcher": {
@@ -111,7 +111,7 @@
     "projectCategories": {
         "commercial": "Commercial",
         "team": "Team",
-        "pet": "Pet Project"
+        "pet": "Personal Project"
     },
     "projectsPages": {
         "eyebrow": "Portfolio",
@@ -127,9 +127,9 @@
             "back": "Back to Team Projects"
         },
         "pet": {
-            "title": "Pet Projects",
+            "title": "Personal Projects",
             "description": "Personal projects created to learn, experiment, and improve my skills.",
-            "back": "Back to Pet Projects"
+            "back": "Back to Personal Projects"
         }
     },
     "projectCard": {

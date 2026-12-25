@@ -19,6 +19,7 @@
 
     font-size: 15px;
     font-weight: 500;
+    white-space: nowrap;
     color: var(--color-text-secondary);
     border-radius: var(--radius-md);
 
@@ -57,7 +58,7 @@
     transform: scaleX(1);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .navigation {
         display: none;
     }

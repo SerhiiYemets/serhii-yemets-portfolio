@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
@@ -16,6 +16,7 @@ export default function Header() {
     const t = useTranslations();
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 12);
@@ -34,6 +35,31 @@ export default function Header() {
         };
     }, [menuOpen]);
 
+    useEffect(() => {
+        if (!menuOpen) return;
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== "Escape") return;
+
+            setMenuOpen(false);
+            menuButtonRef.current?.focus();
+        };
+
+        const onResize = () => {
+            if (menuButtonRef.current?.offsetParent === null) {
+                setMenuOpen(false);
+            }
+        };
+
+        document.addEventListener("keydown", onKeyDown);
+        window.addEventListener("resize", onResize);
+
+        return () => {
+            document.removeEventListener("keydown", onKeyDown);
+            window.removeEventListener("resize", onResize);
+        };
+    }, [menuOpen]);
+
     return (
         <header className={clsx(styles.header, scrolled && styles.scrolled)}>
             <div className={styles.container}>
@@ -47,10 +73,12 @@ export default function Header() {
                     <LanguageSwitcher className={styles.switcher} />
 
                     <button
+                        ref={menuButtonRef}
                         type="button"
                         className={styles.menuButton}
                         aria-label={menuOpen ? t("common.closeMenu") : t("common.openMenu")}
                         aria-expanded={menuOpen}
+                        aria-controls="mobile-menu"
                         onClick={() => setMenuOpen((open) => !open)}
                     >
                         {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -59,6 +87,7 @@ export default function Header() {
             </div>
 
             <div
+                id="mobile-menu"
                 className={clsx(styles.mobileMenu, menuOpen && styles.mobileMenuOpen)}
                 hidden={!menuOpen}
             >
@@ -73,6 +102,7 @@ export default function Header() {
                                         styles.mobileLink,
                                         pathname === href && styles.mobileLinkActive
                                     )}
+                                    aria-current={pathname === href ? "page" : undefined}
                                 >
                                     {t(`navigation.${key}`)}
                                 </Link>
@@ -80,6 +110,8 @@ export default function Header() {
                         ))}
                     </ul>
                 </nav>
+
+                <LanguageSwitcher className={styles.menuSwitcher} />
             </div>
         </header>
     );

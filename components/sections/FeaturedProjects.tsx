@@ -48,10 +48,7 @@ export default function FeaturedProjects() {
                             className={styles.cardWrap}
                             delay={index * 0.08}
                         >
-                            <ProjectCard
-                                project={project}
-                                imageSizes="(max-width: 900px) 100vw, 384px"
-                            />
+                            <ProjectCard project={project} />
                         </Reveal>
                     ))}
                 </div>

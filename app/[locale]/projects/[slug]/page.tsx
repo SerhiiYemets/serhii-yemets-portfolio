@@ -13,15 +13,19 @@ import { projectsMeta } from "@/data/projects";
 import {
     getLocalizedProject,
     getProjectCover,
+    isSushiMaxProject,
     projectCategoryHrefs,
 } from "@/lib/projects";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
+import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
+import { Tag, TagList } from "@/components/ui/Tag";
 import TechnicalCover from "@/components/ui/TechnicalCover";
 import { GitHubIcon } from "@/components/ui/icons";
 import TrackedLink from "@/components/analytics/TrackedLink";
 import TrackProjectView from "@/components/analytics/TrackProjectView";
-import baseStyles from "./ProjectPage.module.css";
-import primaryStyles from "./PrimaryProjectPage.module.css";
+import styles from "./ProjectPage.module.css";
 
 interface ProjectPageProps {
     params: Promise<{
@@ -74,8 +78,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     const tCategory = await getTranslations("projectCategories");
     const tPages = await getTranslations("projectsPages");
 
-    const isPrimary = project.featuredOrder === 1;
-    const styles = isPrimary ? primaryStyles : baseStyles;
     const cover = getProjectCover(project);
     const gallery = project.images?.slice(1) ?? [];
     const hasLinks = Boolean(project.github || project.demo);
@@ -91,7 +93,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <article className={styles.page}>
             <TrackProjectView project={project.title} />
 
-            <div className={styles.container}>
+            <Container className={styles.container}>
                 <Link
                     href={projectCategoryHrefs[project.category]}
                     className={styles.backLink}
@@ -101,7 +103,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </Link>
 
                 <Reveal className={styles.header}>
-                    <p className={styles.category}>{tCategory(project.category)}</p>
+                    <p className={styles.category}>
+                        <Tag variant="accent">{tCategory(project.category)}</Tag>
+                    </p>
 
                     <h1 className={styles.title}>{project.title}</h1>
 
@@ -110,40 +114,44 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     {hasLinks && (
                         <div className={styles.headerActions}>
                             {project.demo && (
-                                <TrackedLink
+                                <Button
+                                    as={TrackedLink}
+                                    variant="primary"
                                     href={project.demo}
                                     event="demo_click"
                                     eventParams={{ project: project.title }}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={styles.primaryLink}
                                 >
                                     <ExternalLink size={17} />
                                     {t("liveDemo")}
-                                </TrackedLink>
+                                </Button>
                             )}
 
                             {project.github && (
-                                <TrackedLink
+                                <Button
+                                    as={TrackedLink}
+                                    variant="outlined"
                                     href={project.github}
                                     event="project_github_click"
                                     eventParams={{ project: project.title }}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={styles.secondaryLink}
                                 >
                                     <GitHubIcon size={17} />
                                     {t("viewCode")}
-                                </TrackedLink>
+                                </Button>
                             )}
                         </div>
                     )}
                 </Reveal>
 
                 <Reveal
-                    className={
-                        cover.kind === "image" ? styles.hero : styles.technicalHero
-                    }
+                    className={clsx(
+                        styles.cover,
+                        cover.kind === "image" && styles.imageCover,
+                        isSushiMaxProject(project) && styles.sushiMaxCover
+                    )}
                     delay={0.05}
                 >
                     {cover.kind === "image" ? (
@@ -153,12 +161,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             fill
                             preload
                             quality={90}
-                            sizes={
-                                isPrimary
-                                    ? "(max-width: 1200px) 100vw, 1128px"
-                                    : "(max-width: 1080px) 100vw, 1040px"
-                            }
-                            className={styles.heroImage}
+                            sizes="(max-width: 1200px) 100vw, 1152px"
+                            className={styles.image}
                         />
                     ) : (
                         <TechnicalCover cover={cover} title={project.title} />
@@ -177,7 +181,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                                 key={key}
                                 className={clsx(
                                     styles.block,
-                                    isPrimary && key === "outcome" && styles.outcome
+                                    key === "outcome" && styles.outcome
                                 )}
                             >
                                 <h2 className={styles.blockTitle}>{title}</h2>
@@ -192,9 +196,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         ))}
                     </div>
 
-                    <aside className={styles.sidebar}>
-                        <div className={styles.card}>
-                            <h3 className={styles.cardTitle}>{t("details")}</h3>
+                    <Card as="aside" variant="static" className={styles.sidebar}>
+                        <div className={styles.panel}>
+                            <h3 className={styles.panelTitle}>{t("details")}</h3>
 
                             <dl className={styles.details}>
                                 <div className={styles.detailRow}>
@@ -217,98 +221,88 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         </div>
 
                         {project.technologies.length > 0 && (
-                            <div className={styles.card}>
-                                <h3 className={styles.cardTitle}>
-                                    {isPrimary && (
-                                        <Code
-                                            size={18}
-                                            aria-hidden="true"
-                                            className={styles.productIcon}
-                                        />
-                                    )}
+                            <div className={styles.panel}>
+                                <h3 className={styles.panelTitle}>
+                                    <Code
+                                        size={18}
+                                        aria-hidden="true"
+                                        className={styles.productIcon}
+                                    />
                                     {t("technologies")}
                                 </h3>
-                                <div className={styles.tags}>
+                                <TagList className={styles.tags}>
                                     {project.technologies.map((tech) => (
-                                        <span key={tech} className={styles.tag}>
-                                            {tech}
-                                        </span>
+                                        <li key={tech}>{tech}</li>
                                     ))}
-                                </div>
+                                </TagList>
                             </div>
                         )}
 
                         {project.infrastructure && (
-                            <div className={styles.card}>
-                                <h3 className={styles.cardTitle}>
-                                    {isPrimary && (
-                                        <Cloud
-                                            size={18}
-                                            aria-hidden="true"
-                                            className={styles.deliveryIcon}
-                                        />
-                                    )}
+                            <div className={styles.panel}>
+                                <h3 className={styles.panelTitle}>
+                                    <Cloud
+                                        size={18}
+                                        aria-hidden="true"
+                                        className={styles.deliveryIcon}
+                                    />
                                     {t("infrastructure")}
                                 </h3>
-                                <div className={styles.tags}>
+                                <TagList className={styles.tags}>
                                     {project.infrastructure.map((item) => (
-                                        <span key={item} className={styles.tag}>
-                                            {item}
-                                        </span>
+                                        <li key={item}>{item}</li>
                                     ))}
-                                </div>
+                                </TagList>
                             </div>
                         )}
 
                         {hasLinks && (
-                            <div className={styles.card}>
-                                <h3 className={styles.cardTitle}>{t("links")}</h3>
-                                <div className={styles.cardLinks}>
-                                    {project.demo && (
-                                        <TrackedLink
-                                            href={project.demo}
-                                            event="demo_click"
-                                            eventParams={{ project: project.title }}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className={styles.cardLink}
-                                        >
-                                            <ExternalLink size={16} />
-                                            {t("liveDemo")}
-                                            <ArrowUpRight
-                                                size={15}
-                                                className={styles.linkArrow}
-                                            />
-                                        </TrackedLink>
-                                    )}
+                            <div className={styles.panel}>
+                                <h3 className={styles.panelTitle}>{t("links")}</h3>
+                                {project.demo && (
+                                    <TrackedLink
+                                        href={project.demo}
+                                        event="demo_click"
+                                        eventParams={{ project: project.title }}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={styles.panelLink}
+                                    >
+                                        <ExternalLink size={16} />
+                                        {t("liveDemo")}
+                                        <ArrowUpRight
+                                            size={15}
+                                            className={styles.linkArrow}
+                                        />
+                                    </TrackedLink>
+                                )}
 
-                                    {project.github && (
-                                        <TrackedLink
-                                            href={project.github}
-                                            event="project_github_click"
-                                            eventParams={{ project: project.title }}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className={styles.cardLink}
-                                        >
-                                            <GitHubIcon size={16} />
-                                            {t("githubRepository")}
-                                            <ArrowUpRight
-                                                size={15}
-                                                className={styles.linkArrow}
-                                            />
-                                        </TrackedLink>
-                                    )}
-                                </div>
+                                {project.github && (
+                                    <TrackedLink
+                                        href={project.github}
+                                        event="project_github_click"
+                                        eventParams={{ project: project.title }}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={styles.panelLink}
+                                    >
+                                        <GitHubIcon size={16} />
+                                        {t("githubRepository")}
+                                        <ArrowUpRight
+                                            size={15}
+                                            className={styles.linkArrow}
+                                        />
+                                    </TrackedLink>
+                                )}
                             </div>
                         )}
-                    </aside>
+                    </Card>
                 </div>
 
                 {gallery.length > 0 && (
-                    <Reveal className={styles.galleryBlock}>
-                        <h2 className={styles.blockTitle}>{t("gallery")}</h2>
-                        <div className={styles.gallery}>
+                    <Reveal className={styles.gallery}>
+                        <h2 className={styles.galleryTitle}>{t("gallery")}</h2>
+                        <div className={styles.galleryItems}>
                             {gallery.map((image) => (
                                 <div key={image} className={styles.galleryItem}>
                                     <Image
@@ -316,15 +310,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                                         alt={project.title}
                                         fill
                                         quality={90}
-                                        sizes="(max-width: 1080px) 100vw, 1040px"
-                                        className={styles.galleryImage}
+                                        sizes="(max-width: 1200px) 100vw, 1152px"
+                                        className={styles.image}
                                     />
                                 </div>
                             ))}
                         </div>
                     </Reveal>
                 )}
-            </div>
+            </Container>
         </article>
     );
 }

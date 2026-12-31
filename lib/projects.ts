@@ -31,6 +31,10 @@ export function getFeaturedProjects(locale: Locale): Project[] {
         .sort((a, b) => (a.featuredOrder ?? 0) - (b.featuredOrder ?? 0));
 }
 
+export function isSushiMaxProject(project: Project): boolean {
+    return project.slug === "food-delivery";
+}
+
 export function getLocalizedProject(
     locale: Locale,
     slug: string

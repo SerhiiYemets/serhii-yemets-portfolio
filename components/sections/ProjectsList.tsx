@@ -2,7 +2,9 @@ import { useTranslations } from "next-intl";
 
 import type { Project, ProjectCategory } from "@/types/project";
 import ProjectCard from "@/components/cards/ProjectCard";
+import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 import styles from "./ProjectsList.module.css";
 
 interface ProjectsListProps {
@@ -15,14 +17,13 @@ export default function ProjectsList({ category, projects }: ProjectsListProps) 
 
     return (
         <section className={styles.section}>
-            <div className={styles.container}>
-                <Reveal className={styles.header}>
-                    <p className={styles.eyebrow}>{t("eyebrow")}</p>
-
-                    <h1 className={styles.title}>{t(`${category}.title`)}</h1>
-
-                    <p className={styles.description}>{t(`${category}.description`)}</p>
-                </Reveal>
+            <Container>
+                <SectionHeader
+                    eyebrow={t("eyebrow")}
+                    title={t(`${category}.title`)}
+                    description={t(`${category}.description`)}
+                    headingLevel="h1"
+                />
 
                 {projects.length > 0 ? (
                     <div className={styles.grid}>
@@ -39,7 +40,7 @@ export default function ProjectsList({ category, projects }: ProjectsListProps) 
                 ) : (
                     <p className={styles.empty}>{t("empty")}</p>
                 )}
-            </div>
+            </Container>
         </section>
     );
 }

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import clsx from "clsx";
 
 import { Link } from "@/i18n/navigation";
-import { getProjectCover } from "@/lib/projects";
+import { getProjectCover, isSushiMaxProject } from "@/lib/projects";
 import { Project } from "@/types/project";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
@@ -22,11 +22,12 @@ interface ProjectCardProps {
 export default function ProjectCard({
     project,
     primary = false,
-    imageSizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px",
+    imageSizes = "(max-width: 900px) 100vw, 384px",
     headingLevel: Heading = "h3",
 }: ProjectCardProps) {
     const t = useTranslations();
     const cover = getProjectCover(project);
+    const isSushiMax = isSushiMaxProject(project);
     const keyFacts = primary ? project.keyFacts : undefined;
     const factsId = `${project.slug}-facts`;
     const technologies = project.technologies.slice(0, 4);
@@ -54,7 +55,7 @@ export default function ProjectCard({
                 )}
             >
                 {cover.kind === "image" ? (
-                    <div className={styles.media}>
+                    <div className={clsx(styles.media, isSushiMax && styles.sushiMaxMedia)}>
                         <Image
                             src={cover.src}
                             alt={project.title}
@@ -68,7 +69,7 @@ export default function ProjectCard({
                     <TechnicalCover cover={cover} title={project.title} />
                 )}
 
-                {!primary && (
+                {!isSushiMax && (
                     <div className={styles.badges}>
                         <Tag variant="overlay">
                             {t(`projectCategories.${project.category}`)}
@@ -79,7 +80,7 @@ export default function ProjectCard({
 
             <div className={styles.content}>
                 <div className={styles.meta}>
-                    {primary && (
+                    {isSushiMax && (
                         <Tag variant="accent">
                             {t(`projectCategories.${project.category}`)}
                         </Tag>

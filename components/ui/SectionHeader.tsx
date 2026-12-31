@@ -9,6 +9,7 @@ interface SectionHeaderProps {
     title: string;
     description?: string;
     layout?: "stacked" | "column";
+    headingLevel?: "h1" | "h2";
     children?: ReactNode;
 }
 
@@ -17,13 +18,16 @@ export default function SectionHeader({
     title,
     description,
     layout = "stacked",
+    headingLevel: Heading = "h2",
     children,
 }: SectionHeaderProps) {
     return (
         <Reveal className={clsx(layout === "stacked" && styles.stacked)}>
             <p className={styles.eyebrow}>{eyebrow}</p>
 
-            <h2 className={styles.title}>{title}</h2>
+            <Heading className={clsx(styles.title, Heading === "h1" && styles.pageTitle)}>
+                {title}
+            </Heading>
 
             {description && <p className={styles.description}>{description}</p>}
 

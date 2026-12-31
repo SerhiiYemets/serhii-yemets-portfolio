@@ -11,9 +11,9 @@ The portfolio reads like a precise technical specification: structure comes from
 | Area | State |
 | --- | --- |
 | Home page, header, footer | Built from the tokens and shared components |
-| `ProjectCard` on the category pages | Uses the system |
-| SushiMax page | Partly moved: its own component styles, with some direct values |
-| Other project pages, category page layout, About, Contact, 404, `SkillAreas`, `TechnicalCover` | Not moved yet |
+| All project pages, including `TechnicalCover` | Built from the tokens and shared components, with one style |
+| Category pages | Built from the tokens and shared components |
+| About, Contact, 404, `SkillAreas` | Not moved yet |
 
 `--color-accent-hover`, `--shadow-accent` and `--radius-xl` exist only for the pages that are not moved yet. Do not use them in new code.
 
@@ -60,9 +60,9 @@ The portfolio reads like a precise technical specification: structure comes from
 | `--color-accent-fill-active` | `#1e40af` | Pressed fill |
 | `--color-on-accent` | `#ffffff` | Text and icons on the fill |
 | `--color-on-selected` | `#dbeafe` | Text on `--color-selected` |
-| `--color-accent-soft`, `-tint`, `-border` | `#3b82f6` at 12%, 7%, 35% | Accent label, commercial column, accent label border |
+| `--color-accent-soft`, `-tint`, `-border` | `#3b82f6` at 12%, 7%, 35% | Accent label, commercial column and "Outcome" block, accent label border |
 | `--color-display-from`, `-to` | `#93c5fd`, `--color-accent` | Gradient of the name |
-| `--color-glow` | `#3b82f6` at 24% | Glow behind the Hero |
+| `--color-glow`, `--color-glow-page` | `#3b82f6` at 24%, 20% | Glow behind the Hero, behind the header of a project page |
 
 Put white text on `--color-accent-fill`, never on `--color-accent`: the second pair reaches only 3.68:1.
 
@@ -74,6 +74,7 @@ Put white text on `--color-accent-fill`, never on `--color-accent`: the second p
 | `--color-area-product`, `-data`, `-delivery` | Skill area |
 | `--color-syntax-string`, `-key`, `-keyword`, `-muted`, `-gutter` | Code card |
 | `--color-window-close`, `-minimize`, `-zoom` | Window dots of the code card |
+| `--color-cover-stock`, `-catalog`, `-weather`, `-watchlist` | Accent of a technical cover, one for each motif |
 | `--color-success`, `--color-success-soft` | Availability |
 
 Skill names stay neutral.
@@ -83,6 +84,7 @@ Skill names stay neutral.
 | Token | Role |
 | --- | --- |
 | `--color-media-bg`, `--color-media-border` | Background of the player, inner border of the SushiMax cover |
+| `--color-cover-grid` | Grid of a technical cover |
 | `--color-overlay-label` | Surface under text on an image |
 | `--color-overlay-dialog` | Page behind the video dialog |
 | `--scrim-cover`, `--scrim-video`, `--scrim-video-hover` | Shade over a cover and over the video preview |
@@ -94,11 +96,11 @@ Inter is the text typeface (`--font-sans`). The code card uses the system monosp
 | Token | Value | Use |
 | --- | --- | --- |
 | `--text-display` | `clamp(40px, 13vw, 56px)`; from 541px `clamp(56px, 5.8vw, 80px)` | Name in the Hero, title of a project page |
-| `--text-headline` | `clamp(36px, 4vw, 52px)` | Title of the SushiMax card |
+| `--text-headline` | `clamp(36px, 4vw, 52px)` | Title of the SushiMax card on the home page, `h1` of a category page |
 | `--text-heading` | `clamp(30px, 5vw, 46px)` | Section heading |
-| `--text-title` | 22px | Card title, role in the Hero |
+| `--text-title` | 22px | Card title, role in the Hero, gallery title, block title of a project page up to 1024px |
 | `--text-lead` | `clamp(17px, 1.4vw, 19px)` | Lead paragraph |
-| `--text-subtitle` | 18px | Section description, logo, mobile menu |
+| `--text-subtitle` | 18px | Section description, logo, mobile menu, block title and overview of a project page |
 | `--text-body` | 16px | Body text, buttons, links |
 | `--text-small` | 14px | Secondary labels, eyebrow |
 | `--text-caption` | 13px | Short labels only |
@@ -128,7 +130,7 @@ Line height is 1 to 1.1 for display text, 1.25 to 1.5 for titles and 1.6 to 1.7 
 | `--radius-md` | 12px | Cards and media |
 | `--radius-lg` | 16px | Player of the video dialog above 540px |
 | `--radius-full` | 999px | Round elements |
-| `--shadow-lg` | | Code card, SushiMax card, cover of the SushiMax page, video |
+| `--shadow-lg` | | Code card, SushiMax card on the home page, cover of a project page, video |
 | `--shadow-control` | | Highlight on the top edge of a primary fill |
 | `--blur-overlay` | 6px | Label on a cover, video dialog |
 
@@ -188,14 +190,14 @@ Each component takes the element or component to render in `as`, so links keep t
 | Variant | Use |
 | --- | --- |
 | `standard` | A link to a project |
-| `primary` | SushiMax only |
-| `static` | A card that is not a link, for example an achievement |
+| `primary` | SushiMax on the home page |
+| `static` | A card that is not a link, for example an achievement or the details of a project |
 
 `Card` gives the surface and the states. The content defines its own layout.
 
 ### Tag and TagList
 
-- `Tag` is a boxed label: `neutral` for a technology, `muted` for the number of hidden ones, `accent` for the category of the SushiMax card, `overlay` for a label on a cover.
+- `Tag` is a boxed label: `neutral` for a technology, `muted` for the number of hidden ones, `accent` for the category of the SushiMax card and of a project page, `overlay` for a label on a cover.
 - `TagList` is a plain list with a thin vertical separator. It hides the separator at the start of each line, so none hangs at the end of a line. Its children are `li` elements.
 
 ### Container
@@ -204,11 +206,21 @@ One width for all sections. Change the side padding with `--container-padding`.
 
 ### SectionHeader
 
-Eyebrow, `h2` and an optional description, inside `Reveal`. `layout="stacked"` (default) is placed above the content, `layout="column"` beside it. Children follow the text, for example a button.
+Eyebrow, `h2` and an optional description, inside `Reveal`. `layout="stacked"` (default) is placed above the content, `layout="column"` beside it. Children follow the text, for example a button. With `headingLevel="h1"` it is the header of a page, and the title is larger.
+
+### Project page
+
+`ProjectPage.module.css` is the style of all 11 projects: grid and glow behind the header, title in display size, cover, ruled blocks with the title on the left, one panel with the details. "Outcome" is the emphasized block; its markers use `--color-area-delivery`. A GitHub button is outlined, also when it is the only button. The panel is a static `Card`.
+
+A cover is a technical cover or an image of 16:9. The only rule for a single project is the crop of the SushiMax image, see "SushiMax cover". The gallery is ready, but no project has a second image yet.
+
+### Category page
+
+`SectionHeader`, then the cards in the same grid as on the home page: three columns, and one column up to 900px.
 
 ### Unique components
 
-`SkillMatrix`, `VideoLightbox`, `TechnicalCover`, `Header`, `Footer`, `LanguageSwitcher` and the code card in `Hero` appear once and stay separate. Except for `TechnicalCover`, they use the tokens.
+`SkillMatrix`, `VideoLightbox`, `TechnicalCover`, `Header`, `Footer`, `LanguageSwitcher` and the code card in `Hero` stay separate and use the tokens.
 
 ## Breakpoints
 
@@ -216,13 +228,13 @@ Custom properties do not work in media query conditions, so these values are wri
 
 | Width | Change |
 | --- | --- |
-| up to 1024px | Mobile menu; compact list instead of the code card |
-| up to 900px | One column for cards, About and video |
+| up to 1024px | Mobile menu; compact list instead of the code card; block titles of a project page above the text |
+| up to 900px | One column for cards, About, video and a project page |
 | up to 540px | Square SushiMax cover, stacked full-width buttons, facts in one column |
 
 Use only these three in new code. Exceptions that keep the approved look: 860px (skills table, achievements), 720px (footer), 560px (achievement padding), 380px (header padding) and 359px (language switcher in the menu).
 
-The 1024px value is repeated in `Header`, `Navigation`, `LanguageSwitcher`, `Hero`, `SkillMatrix` and the SushiMax page. The first four must change together.
+The 1024px value is repeated in `Header`, `Navigation`, `LanguageSwitcher`, `Hero`, `SkillMatrix` and the project page. The first four must change together.
 
 ## Accessibility
 
@@ -254,15 +266,22 @@ For the areas that use the system, direct values are allowed only here. Add a ro
 | 10px, 11px, `em` offsets | Level markers, window dots, separators, scrollbar | Geometry of a drawn shape |
 | 17, 18, 20, 22, 30px | Icons in TSX, icon alignment in `SkillMatrix` | The icon size is a prop of the icon; it follows the text beside it |
 | `3vw`, `4vw`, `9vw` | Middle value of a `clamp()` in `VideoLightbox` | Fluid step between two sizes |
-| `16 / 9`, `16 / 10`, `21%` | Video, standard cover, square SushiMax crop | Ratio and position of an image |
+| `16 / 9`, `16 / 10`, `21%` | Video, cover of a project page, standard cover, square SushiMax crop | Ratio and position of an image |
 | 760×680px glow and its offset | `Hero` | Geometry of a decoration |
+| 560×420px glow and its offset, 64px grid, 720px height, 30% and 96% mask stops | Project page | Geometry of a decoration |
+| 780px, 184px, 320px | Project page | Line length of the header, column of the block titles, width of the panel |
+| 10×1px, `0.8em` | Project page | Marker of a list item |
+| 15, 16px icons | Project page | Icon size follows the text beside it |
+| 5, 6, 7, 10, 14, 18, 32, 40, 56 and 96px, `cqi`, percentages and `clamp()` | `TechnicalCover` | The drawing and its text scale with the cover; the values keep the approved look |
+| 12.5px | Endpoint in `TechnicalCover` | The longest endpoint must fit on a card |
+| 320px, 560px container widths | `TechnicalCover` | The cover follows its own width, not the screen |
 | 84px, 38px, 240px, 320px | Play button, language option, certificate preview | Size of one element |
 | 380px, 520px, 640px, 1040px, 130px | Text blocks, video dialog | Line length and fit to the screen |
 | 112px, 184px, 232px, `fr` columns | `Hero` list, `SkillMatrix`, SushiMax card | Column proportions |
-| `1225 / 590`, `6 / 590` | SushiMax cover | See below |
-| 0.6s, 20px, 0.08 to 0.1s and the easing curve in TypeScript | `Reveal` and its callers | JavaScript values; keep them equal to the motion tokens |
+| `1225 / 590`, `6 / 590`, `1225 / 595` | SushiMax cover | See below |
+| 0.6s, 20px, 0.05 to 0.1s and the easing curve in TypeScript | `Reveal` and its callers | JavaScript values; keep them equal to the motion tokens |
 | `#0b0f19` in `app/[locale]/layout.tsx` | Theme color | A meta tag cannot read a custom property |
 
 ### SushiMax cover
 
-The source image is 1225×597px. It has a white line of 2px at the top, and its site header starts at 10px. The image layer is 6px (in source pixels) higher than its frame, so 6 to 7px are cropped at every width: the line is hidden and the header is complete. If the image is replaced, check these numbers again.
+The source image is 1225×597px. It has a white line of 2px at the top, and its site header starts at 10px. On both cards, on the home page and on Commercial Projects, the image layer is 6px (in source pixels) higher than its frame, so 6 to 7px are cropped at every width: the line is hidden and the header is complete. On its project page the frame is `1225 / 595` and the image is aligned to the bottom, which crops the 2px of the line. The category label is always in the text of the card, never on this cover. If the image is replaced, check these numbers again.

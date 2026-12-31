@@ -18,6 +18,10 @@
     line-height: 1.1;
 }
 
+.pageTitle {
+    font-size: var(--text-headline);
+}
+
 .description {
     margin-top: var(--space-4);
     color: var(--color-text-secondary);

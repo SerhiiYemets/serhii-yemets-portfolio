@@ -9,7 +9,10 @@ import {
 } from "@/lib/projects";
 import type { ProjectCategory } from "@/types/project";
 import ProjectCard from "@/components/cards/ProjectCard";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 import styles from "./FeaturedProjects.module.css";
 
 const categories: ProjectCategory[] = ["commercial", "team", "pet"];
@@ -23,14 +26,12 @@ export default function FeaturedProjects() {
 
     return (
         <section id="projects" className={styles.section}>
-            <div className={styles.container}>
-                <Reveal className={styles.header}>
-                    <p className={styles.subtitle}>{t("subtitle")}</p>
-
-                    <h2 className={styles.title}>{t("title")}</h2>
-
-                    <p className={styles.description}>{t("description")}</p>
-                </Reveal>
+            <Container>
+                <SectionHeader
+                    eyebrow={t("subtitle")}
+                    title={t("title")}
+                    description={t("description")}
+                />
 
                 <Reveal className={styles.primary}>
                     <ProjectCard
@@ -58,18 +59,20 @@ export default function FeaturedProjects() {
                 <ul className={styles.categories}>
                     {categories.map((category) => (
                         <li key={category}>
-                            <Link
+                            <Button
+                                as={Link}
+                                variant="outlined"
                                 href={projectCategoryHrefs[category]}
                                 className={styles.categoryLink}
                             >
                                 {tPages(`${category}.title`)}
                                 <span className={styles.count}>{counts[category]}</span>
                                 <ArrowRight size={18} />
-                            </Link>
+                            </Button>
                         </li>
                     ))}
                 </ul>
-            </div>
+            </Container>
         </section>
     );
 }

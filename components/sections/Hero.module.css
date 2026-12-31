@@ -1,5 +1,5 @@
 .hero {
-    --grid-step: 64px;
+    --grid-step: var(--space-9);
 
     position: relative;
     overflow: hidden;
@@ -16,8 +16,8 @@
 
     background: radial-gradient(
         closest-side,
-        rgba(59, 130, 246, 0.24),
-        rgba(59, 130, 246, 0)
+        var(--color-glow),
+        transparent
     );
     pointer-events: none;
 }
@@ -29,7 +29,7 @@
     background-image:
         linear-gradient(var(--color-grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
-    background-position: calc(50% + var(--grid-step) / 2) 8px;
+    background-position: calc(50% + var(--grid-step) / 2) var(--space-2);
     background-size: var(--grid-step) var(--grid-step);
 
     mask-image: linear-gradient(180deg, black 30%, transparent 96%);
@@ -40,10 +40,6 @@
 .container {
     position: relative;
     z-index: 1;
-
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 var(--space-6);
 
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -64,12 +60,12 @@
 }
 
 .dot {
-    width: 8px;
-    height: 8px;
+    width: var(--space-2);
+    height: var(--space-2);
     flex-shrink: 0;
     border-radius: var(--radius-full);
     background: var(--color-success);
-    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+    box-shadow: 0 0 0 var(--space-1) var(--color-success-soft);
 }
 
 .title {
@@ -84,7 +80,11 @@
 .title span {
     display: block;
     padding-bottom: 0.12em;
-    background: linear-gradient(100deg, #93c5fd, #3b82f6 85%);
+    background: linear-gradient(
+        100deg,
+        var(--color-display-from),
+        var(--color-display-to) 85%
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -109,51 +109,11 @@
 }
 
 .actions {
+    --button-surface: var(--color-bg);
+
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-}
-
-.primaryButton,
-.secondaryButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-
-    min-height: 48px;
-    padding: 0 var(--space-6);
-
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-
-    font-size: var(--text-body);
-    font-weight: 600;
-
-    transition:
-        background var(--transition),
-        border-color var(--transition);
-}
-
-.primaryButton {
-    background: var(--color-accent-fill);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    color: #ffffff;
-}
-
-.primaryButton:hover {
-    background: var(--color-accent-fill-hover);
-}
-
-.secondaryButton {
-    border-color: var(--color-border-control);
-    background: var(--color-bg);
-    color: var(--color-text);
-}
-
-.secondaryButton:hover {
-    border-color: var(--color-accent-text);
-    background: var(--color-card);
 }
 
 .directions {
@@ -178,7 +138,7 @@
     display: grid;
     grid-template-columns: 112px minmax(0, 1fr);
     gap: var(--space-3);
-    padding: 7px 0;
+    padding: var(--space-2) 0;
     border-bottom: 1px solid var(--color-border);
 }
 
@@ -224,15 +184,15 @@
 }
 
 .windowDots span:nth-child(1) {
-    background: #ec7a80;
+    background: var(--color-window-close);
 }
 
 .windowDots span:nth-child(2) {
-    background: #e6bf6c;
+    background: var(--color-window-minimize);
 }
 
 .windowDots span:nth-child(3) {
-    background: #72cb98;
+    background: var(--color-window-zoom);
 }
 
 .codeFile {
@@ -331,24 +291,24 @@
     .actions,
     .directions,
     .codeCard {
-        animation: rise 0.6s var(--ease) backwards;
+        animation: rise var(--duration-enter) var(--ease) backwards;
     }
 
     .role,
     .description {
-        animation-delay: 0.08s;
+        animation-delay: var(--stagger);
     }
 
     .actions,
     .directions,
     .codeCard {
-        animation-delay: 0.16s;
+        animation-delay: calc(2 * var(--stagger));
     }
 }
 
 @keyframes rise {
     from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(var(--space-4));
     }
 }

@@ -1,22 +1,20 @@
 .footer {
-    margin-top: 80px;
+    margin-top: var(--space-page-end);
     border-top: 1px solid var(--color-border);
     background: var(--color-bg-subtle);
 }
 
 .container {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 56px 24px 32px;
+    padding-block: var(--space-8) var(--space-7);
 }
 
 .top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 48px;
+    gap: var(--space-8);
 
-    padding-bottom: 40px;
+    padding-bottom: var(--space-8);
     border-bottom: 1px solid var(--color-border);
 }
 
@@ -28,16 +26,27 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 44px;
+    min-height: var(--control-height-compact);
 
     font-size: var(--text-subtitle);
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--color-text);
+
+    transition: color var(--transition);
 }
 
 .logo span {
     color: var(--color-accent-text);
+}
+
+.logo:hover {
+    color: var(--color-accent-text);
+}
+
+.logo:active,
+.logo:active span {
+    color: var(--color-accent-text-strong);
 }
 
 .tagline {
@@ -56,7 +65,7 @@
 .navLink {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--control-height-compact);
 
     font-size: var(--text-body);
     color: var(--color-text-secondary);
@@ -67,13 +76,17 @@
     color: var(--color-text);
 }
 
+.navLink:active {
+    color: var(--color-accent-text-strong);
+}
+
 .bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: var(--space-6);
 
-    padding-top: 32px;
+    padding-top: var(--space-7);
 }
 
 .copy {
@@ -83,42 +96,22 @@
 
 .socials {
     display: flex;
-    gap: 12px;
+    gap: var(--space-3);
 }
 
-.social {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 44px;
-    height: 44px;
-
+.socials .social:not(:hover) {
     color: var(--color-text-secondary);
-    border: 1px solid var(--color-border-control);
-    border-radius: var(--radius-sm);
-
-    transition:
-        color var(--transition),
-        border-color var(--transition),
-        background var(--transition);
-}
-
-.social:hover {
-    color: var(--color-text);
-    border-color: var(--color-accent-text);
-    background: var(--color-card);
 }
 
 @media (max-width: 720px) {
     .top {
         flex-direction: column;
-        gap: 32px;
+        gap: var(--space-7);
     }
 
     .bottom {
         flex-direction: column-reverse;
         align-items: flex-start;
-        gap: 20px;
+        gap: var(--space-5);
     }
 }

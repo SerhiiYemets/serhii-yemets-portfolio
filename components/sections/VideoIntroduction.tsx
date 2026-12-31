@@ -1,6 +1,8 @@
 import { useTranslations } from "next-intl";
 
+import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 import VideoLightbox from "@/components/ui/VideoLightbox";
 import styles from "./VideoIntroduction.module.css";
 
@@ -11,14 +13,14 @@ export default function VideoIntroduction() {
 
     return (
         <section className={styles.section} id="video-introduction">
-            <div className={styles.container}>
-                <Reveal className={styles.header}>
-                    <p className={styles.subtitle}>{t("videoIntro.subtitle")}</p>
+            <Container className={styles.container}>
+                <SectionHeader
+                    eyebrow={t("videoIntro.subtitle")}
+                    title={t("videoIntro.title")}
+                    layout="column"
+                />
 
-                    <h2 className={styles.title}>{t("videoIntro.title")}</h2>
-                </Reveal>
-
-                <Reveal className={styles.card} delay={0.08}>
+                <Reveal delay={0.08}>
                     <VideoLightbox
                         videoId={VIDEO_ID}
                         alt={t("videoIntro.alt")}
@@ -28,7 +30,7 @@ export default function VideoIntroduction() {
                         captionMeta={t("hero.card.role")}
                     />
                 </Reveal>
-            </div>
+            </Container>
         </section>
     );
 }

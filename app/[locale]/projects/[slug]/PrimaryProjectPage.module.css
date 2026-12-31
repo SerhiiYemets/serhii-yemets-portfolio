@@ -299,7 +299,7 @@
     left: 0;
     width: 1px;
     height: 0.75em;
-    background: var(--color-border-control);
+    background: var(--color-separator);
 }
 
 .cardLink {

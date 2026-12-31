@@ -4,54 +4,14 @@
 }
 
 .container {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 var(--space-6);
-
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-9);
     align-items: start;
 }
 
-.subtitle {
-    margin-bottom: var(--space-3);
-    color: var(--color-accent-text);
-    font-size: var(--text-small);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.title {
-    color: var(--color-text);
-    font-size: var(--text-heading);
-    line-height: 1.1;
-}
-
 .link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-
-    min-height: 48px;
     margin-top: var(--space-7);
-    padding: 0 var(--space-6);
-
-    border: 1px solid var(--color-border-control);
-    border-radius: var(--radius-sm);
-    color: var(--color-text);
-    font-size: var(--text-body);
-    font-weight: 600;
-
-    transition:
-        background var(--transition),
-        border-color var(--transition);
-}
-
-.link:hover {
-    border-color: var(--color-accent-text);
-    background: var(--color-card);
 }
 
 .right {

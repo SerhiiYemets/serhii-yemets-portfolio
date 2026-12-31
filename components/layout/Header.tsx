@@ -7,6 +7,8 @@ import { useTranslations } from "next-intl";
 
 import { Link, usePathname } from "@/i18n/navigation";
 import { navigation } from "@/constants/navigation";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
 import Navigation from "./Navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
 import styles from "./Header.module.css";
@@ -76,7 +78,7 @@ export default function Header() {
                 {t("common.skipToContent")}
             </a>
 
-            <div className={styles.container}>
+            <Container className={styles.bar}>
                 <Link
                     href="/"
                     className={styles.logo}
@@ -90,7 +92,10 @@ export default function Header() {
                 <div className={styles.actions}>
                     <LanguageSwitcher className={styles.switcher} />
 
-                    <button
+                    <Button
+                        as="button"
+                        variant="outlined"
+                        size="icon"
                         ref={menuButtonRef}
                         type="button"
                         className={styles.menuButton}
@@ -100,9 +105,9 @@ export default function Header() {
                         onClick={() => setMenuOpen((open) => !open)}
                     >
                         {menuOpen ? <X size={22} /> : <Menu size={22} />}
-                    </button>
+                    </Button>
                 </div>
-            </div>
+            </Container>
 
             <div
                 id="mobile-menu"
@@ -110,7 +115,7 @@ export default function Header() {
                 hidden={!menuOpen}
             >
                 <nav aria-label={t("common.menuLabel")}>
-                    <ul className={styles.mobileList}>
+                    <Container as="ul" className={styles.mobileList}>
                         {navigation.map(({ key, href }) => (
                             <li key={href}>
                                 <Link
@@ -126,7 +131,7 @@ export default function Header() {
                                 </Link>
                             </li>
                         ))}
-                    </ul>
+                    </Container>
                 </nav>
 
                 <LanguageSwitcher className={styles.menuSwitcher} />

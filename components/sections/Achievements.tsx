@@ -3,7 +3,11 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 
 import { achievements } from "@/data/achievements";
+import Card from "@/components/ui/Card";
+import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { TagList } from "@/components/ui/Tag";
 import styles from "./Achievements.module.css";
 
 export default function Achievements() {
@@ -12,17 +16,19 @@ export default function Achievements() {
 
     return (
         <section className={styles.section} id="achievements">
-            <div className={styles.container}>
-                <Reveal className={styles.header}>
-                    <p className={styles.subtitle}>{t("subtitle")}</p>
-
-                    <h2 className={styles.title}>{t("title")}</h2>
-                </Reveal>
+            <Container>
+                <SectionHeader eyebrow={t("subtitle")} title={t("title")} />
 
                 <div className={styles.grid}>
                     {achievements.map(
                         ({ key, name, figures, level, topics, certificate }, index) => (
-                            <Reveal key={key} className={styles.card} delay={index * 0.08}>
+                            <Card
+                                key={key}
+                                as={Reveal}
+                                variant="static"
+                                className={styles.card}
+                                delay={index * 0.08}
+                            >
                                 <div className={styles.cardHeader}>
                                     <h3 className={styles.cardTitle}>{name}</h3>
 
@@ -46,11 +52,11 @@ export default function Achievements() {
 
                                 <p className={styles.details}>{t(`details.${key}`)}</p>
 
-                                <ul className={styles.topics} aria-label={t(`topics.${key}`)}>
+                                <TagList className={styles.topics} aria-label={t(`topics.${key}`)}>
                                     {topics.map((topic) => (
                                         <li key={topic}>{topic}</li>
                                     ))}
-                                </ul>
+                                </TagList>
 
                                 {certificate && (
                                     <a
@@ -74,11 +80,11 @@ export default function Achievements() {
                                         </span>
                                     </a>
                                 )}
-                            </Reveal>
+                            </Card>
                         )
                     )}
                 </div>
-            </div>
+            </Container>
         </section>
     );
 }

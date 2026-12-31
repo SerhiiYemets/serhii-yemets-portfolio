@@ -1,0 +1,28 @@
+.card {
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-card);
+}
+
+.standard,
+.primary {
+    overflow: hidden;
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.standard:hover,
+.primary:hover {
+    border-color: var(--color-accent-text);
+}
+
+.standard:active {
+    background: var(--color-card-hover);
+}
+
+.primary {
+    padding: var(--space-3);
+    background: linear-gradient(180deg, var(--color-card-raised), var(--color-card) 60%);
+    box-shadow: var(--shadow-lg);
+}

@@ -4,29 +4,10 @@
 }
 
 .container {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 var(--space-6);
-
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: var(--space-8);
     align-items: start;
-}
-
-.subtitle {
-    margin-bottom: var(--space-3);
-    color: var(--color-accent-text);
-    font-size: var(--text-small);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.title {
-    color: var(--color-text);
-    font-size: var(--text-heading);
-    line-height: 1.1;
 }
 
 @media (max-width: 900px) {

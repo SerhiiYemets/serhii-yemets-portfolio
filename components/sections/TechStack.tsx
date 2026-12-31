@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 
-import Reveal from "@/components/ui/Reveal";
+import Container from "@/components/ui/Container";
+import SectionHeader from "@/components/ui/SectionHeader";
 import SkillMatrix from "@/components/sections/SkillMatrix";
 import styles from "./TechStack.module.css";
 
@@ -9,17 +10,15 @@ export default function TechStack() {
 
     return (
         <section className={styles.section} id="tech-stack">
-            <div className={styles.container}>
-                <Reveal className={styles.header}>
-                    <p className={styles.subtitle}>{t("subtitle")}</p>
-
-                    <h2 className={styles.title}>{t("title")}</h2>
-
-                    <p className={styles.description}>{t("description")}</p>
-                </Reveal>
+            <Container>
+                <SectionHeader
+                    eyebrow={t("subtitle")}
+                    title={t("title")}
+                    description={t("description")}
+                />
 
                 <SkillMatrix />
-            </div>
+            </Container>
         </section>
     );
 }

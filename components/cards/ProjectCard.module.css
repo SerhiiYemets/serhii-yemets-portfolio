@@ -1,17 +1,6 @@
 .card {
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-md);
-    background: var(--color-card);
-
-    transition: border-color var(--transition);
-}
-
-.card:hover {
-    border-color: var(--color-accent-text);
 }
 
 .imageWrap {
@@ -19,6 +8,11 @@
     aspect-ratio: 16 / 10;
     overflow: hidden;
     background: var(--color-bg-subtle);
+}
+
+.media {
+    position: absolute;
+    inset: 0;
 }
 
 .image {
@@ -29,7 +23,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(11, 15, 25, 0) 55%, rgba(11, 15, 25, 0.55));
+    background: var(--scrim-cover);
 }
 
 .technicalWrap {
@@ -42,43 +36,27 @@
 
 .badges {
     position: absolute;
-    top: 14px;
-    left: 14px;
-    right: 14px;
+    top: var(--space-3);
+    left: var(--space-3);
+    right: var(--space-3);
     z-index: 1;
 
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.category {
-    padding: 5px 11px;
-    border-radius: var(--radius-sm);
-    font-size: var(--text-caption);
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid var(--color-border-hover);
-    background: rgba(11, 15, 25, 0.7);
-    color: var(--color-text);
 }
 
 .content {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 24px;
+    padding: var(--space-6);
 }
 
 .meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
-    margin-bottom: 14px;
+    gap: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-3);
 }
 
 .role {
@@ -89,7 +67,7 @@
 
 .duration {
     position: relative;
-    padding-left: 13px;
+    padding-left: var(--space-3);
     color: var(--color-text-secondary);
     font-size: var(--text-small);
 }
@@ -107,14 +85,14 @@
 }
 
 .title {
-    margin-bottom: 12px;
+    margin-bottom: var(--space-3);
     color: var(--color-text);
     font-size: var(--text-title);
     line-height: 1.25;
 }
 
 .description {
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
     color: var(--color-text-secondary);
     font-size: var(--text-body);
     line-height: 1.6;
@@ -123,55 +101,46 @@
 .tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 22px;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
 }
 
-.tag,
-.tagMore {
-    padding: 5px 10px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg-subtle);
-    color: var(--color-text-secondary);
-    font-size: var(--text-caption);
-}
-
-.tagMore {
-    color: var(--color-text-tertiary);
-}
-
-.cta {
+.action {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-2);
 
     margin-top: auto;
 
     color: var(--color-text);
     font-size: var(--text-body);
     font-weight: 600;
+    transition: color var(--transition);
 }
 
+.action svg,
 .cta svg {
     transition: transform var(--transition);
 }
 
-.card:hover .cta {
+.card:hover .action {
     color: var(--color-accent-text);
 }
 
-.card:hover .cta svg {
-    transform: translate(2px, -2px);
+.card:active .action {
+    color: var(--color-accent-text-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .card:hover .action svg,
+    .card:hover .cta svg {
+        transform: translate(var(--nudge), calc(-1 * var(--nudge)));
+    }
 }
 
 .primary {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    padding: var(--space-3);
-    border-color: var(--color-border-strong);
-    background: linear-gradient(180deg, #16213a, var(--color-card) 60%);
-    box-shadow: var(--shadow-lg);
 }
 
 .primary .imageWrap {
@@ -181,27 +150,22 @@
 }
 
 .primary .imageWrap::after {
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--color-media-border);
     border-radius: inherit;
     background: none;
 }
 
+.primary .media {
+    top: calc(-100% * 6 / 590);
+}
+
 .primary .image {
     object-position: bottom;
-    transform: scale(1.015);
-    transform-origin: bottom;
 }
 
 .primary .content {
     justify-content: center;
     padding: var(--space-5) var(--space-5) var(--space-5) var(--space-7);
-}
-
-.primary .category {
-    border-color: var(--color-accent-border);
-    background: var(--color-accent-soft);
-    color: #bfdbfe;
-    font-size: var(--text-small);
 }
 
 .primary .title {
@@ -210,59 +174,30 @@
     letter-spacing: -0.04em;
 }
 
-.primary .tech {
-    row-gap: var(--space-1);
-    column-gap: 0;
+.techList {
     margin-bottom: var(--space-6);
-    overflow: hidden;
-}
-
-.primary .tag,
-.primary .tagMore {
-    position: relative;
-    left: calc(-1 * var(--space-3));
-    padding: 0 var(--space-3);
-    border: none;
-    background: none;
     color: var(--color-text);
     font-size: var(--text-small);
     font-weight: 500;
 }
 
-.primary .tagMore {
+.techList .moreCount {
     color: var(--color-text-secondary);
-}
-
-.primary .tag::before,
-.primary .tagMore::before {
-    content: "";
-    position: absolute;
-    top: 0.45em;
-    left: 0;
-    width: 1px;
-    height: 0.75em;
-    background: var(--color-border-control);
 }
 
 .primary .cta {
     align-self: flex-start;
-    min-height: 44px;
-    margin-top: 0;
-    padding: 0 var(--space-5);
-
-    border: 1px solid var(--color-border-control);
-    border-radius: var(--radius-sm);
-    font-size: var(--text-body);
-
-    transition:
-        background var(--transition),
-        border-color var(--transition);
 }
 
 .primary:hover .cta {
     border-color: var(--color-accent-fill);
     background: var(--color-accent-fill);
-    color: #ffffff;
+    color: var(--color-on-accent);
+}
+
+.primary:active .cta {
+    border-color: var(--color-accent-fill-active);
+    background: var(--color-accent-fill-active);
 }
 
 .facts {
@@ -330,8 +265,7 @@
 
     .primary .cta {
         align-self: stretch;
-        justify-content: center;
-        min-height: 48px;
+        min-height: var(--control-height);
     }
 
     .facts {

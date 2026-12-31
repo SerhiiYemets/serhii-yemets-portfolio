@@ -4,6 +4,8 @@ import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import { getHeroDirections } from "@/lib/techStack";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
 import styles from "./Hero.module.css";
 
 const directions = getHeroDirections();
@@ -16,7 +18,7 @@ export default function Hero() {
             <div className={styles.glow} aria-hidden="true" />
             <div className={styles.grid} aria-hidden="true" />
 
-            <div className={styles.container}>
+            <Container className={styles.container}>
                 <div className={styles.content}>
                     <p className={styles.badge}>
                         <span className={styles.dot} />
@@ -32,15 +34,15 @@ export default function Hero() {
                     <p className={styles.description}>{t("description")}</p>
 
                     <div className={styles.actions}>
-                        <a href="#projects" className={styles.primaryButton}>
+                        <Button as="a" variant="primary" href="#projects">
                             {t("viewProjects")}
                             <ArrowDown size={18} />
-                        </a>
+                        </Button>
 
-                        <Link href="/contact" className={styles.secondaryButton}>
+                        <Button as={Link} variant="outlined" href="/contact">
                             <Mail size={18} />
                             {t("contactMe")}
-                        </Link>
+                        </Button>
                     </div>
 
                     <div className={styles.directions}>
@@ -109,7 +111,7 @@ export default function Hero() {
                         </code>
                     </pre>
                 </div>
-            </div>
+            </Container>
         </section>
     );
 }

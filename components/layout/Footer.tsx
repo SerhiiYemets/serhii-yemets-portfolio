@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { navigation } from "@/constants/navigation";
 import { socialLinks } from "@/data/socialLinks";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
 import TrackedLink from "@/components/analytics/TrackedLink";
 import styles from "./Footer.module.css";
 
@@ -20,7 +22,7 @@ export default function Footer() {
 
     return (
         <footer className={styles.footer}>
-            <div className={styles.container}>
+            <Container className={styles.container}>
                 <div className={styles.top}>
                     <div className={styles.brand}>
                         <Link href="/" className={styles.logo}>
@@ -44,7 +46,10 @@ export default function Footer() {
 
                     <div className={styles.socials}>
                         {socials.map(({ label, href, Icon, event }) => (
-                            <TrackedLink
+                            <Button
+                                as={TrackedLink}
+                                variant="outlined"
+                                size="icon"
                                 key={label}
                                 href={href}
                                 event={event}
@@ -54,11 +59,11 @@ export default function Footer() {
                                 className={styles.social}
                             >
                                 <Icon size={18} />
-                            </TrackedLink>
+                            </Button>
                         ))}
                     </div>
                 </div>
-            </div>
+            </Container>
         </footer>
     );
 }

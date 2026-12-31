@@ -14,6 +14,7 @@ import { useTranslations } from "next-intl";
 
 import type { SkillAreaKey, SkillLevel } from "@/data/techStack";
 import { getSkillAreas, getStudiedSkills } from "@/lib/techStack";
+import { TagList } from "@/components/ui/Tag";
 import styles from "./SkillMatrix.module.css";
 
 const areaMarks: Record<SkillAreaKey, { icon: LucideIcon; group: string }> = {
@@ -91,10 +92,10 @@ function SkillList({ level, skills }: { level: SkillLevel; skills: string[] }) {
     const t = useTranslations("techStack.levels");
 
     return (
-        <ul className={styles.list} aria-label={t(`${level}.name`)}>
+        <TagList className={styles.list} aria-label={t(`${level}.name`)}>
             {skills.map((skill) => (
                 <li key={skill}>{skill}</li>
             ))}
-        </ul>
+        </TagList>
     );
 }

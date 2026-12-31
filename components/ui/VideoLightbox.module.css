@@ -1,4 +1,6 @@
 .preview {
+    --media-inset: clamp(var(--space-4), 3vw, var(--space-6));
+
     position: relative;
     display: block;
     width: 100%;
@@ -14,7 +16,8 @@
     transition: border-color var(--transition);
 }
 
-.preview:hover {
+.preview:hover,
+.preview:active {
     border-color: var(--color-accent-text);
 }
 
@@ -26,41 +29,32 @@
     position: absolute;
     inset: 0;
 
-    background: linear-gradient(
-        180deg,
-        rgba(11, 15, 25, 0.35) 0%,
-        rgba(11, 15, 25, 0.15) 45%,
-        rgba(11, 15, 25, 0.8) 100%
-    );
+    background: var(--scrim-video);
     transition: background var(--transition);
 }
 
 .preview:hover .overlay {
-    background: linear-gradient(
-        180deg,
-        rgba(11, 15, 25, 0.28) 0%,
-        rgba(11, 15, 25, 0.1) 45%,
-        rgba(11, 15, 25, 0.78) 100%
-    );
+    background: var(--scrim-video-hover);
 }
 
 .play {
     position: absolute;
-    right: clamp(16px, 3vw, 28px);
-    bottom: clamp(14px, 3vw, 24px);
+    right: var(--media-inset);
+    bottom: var(--media-inset);
+    z-index: 1;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    width: clamp(64px, 9vw, 84px);
-    height: clamp(64px, 9vw, 84px);
-    padding-left: 4px;
+    width: clamp(var(--space-9), 9vw, 84px);
+    height: clamp(var(--space-9), 9vw, 84px);
+    padding-left: var(--space-1);
 
     border-radius: var(--radius-full);
     background: var(--color-accent-fill);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    color: #ffffff;
+    box-shadow: var(--shadow-control);
+    color: var(--color-on-accent);
 
     transition: background var(--transition);
 }
@@ -70,16 +64,22 @@
     background: var(--color-accent-fill-hover);
 }
 
+.preview:active .play {
+    background: var(--color-accent-fill-active);
+}
+
 .caption {
     position: absolute;
-    left: clamp(16px, 3vw, 28px);
-    bottom: clamp(14px, 3vw, 24px);
+    left: var(--media-inset);
+    bottom: var(--media-inset);
 
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 2px;
 
+    border-radius: var(--radius-xs);
+    background: var(--color-overlay-label);
+    box-shadow: 0 0 var(--space-2) var(--space-1) var(--color-overlay-label);
     text-align: left;
 }
 
@@ -103,19 +103,21 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(16px, 4vw, 40px);
+    padding: clamp(var(--space-4), 4vw, var(--space-8));
 
-    background: rgba(3, 7, 18, 0.84);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: var(--color-overlay-dialog);
+    backdrop-filter: blur(var(--blur-overlay));
+    -webkit-backdrop-filter: blur(var(--blur-overlay));
 
-    animation: fadeIn 0.2s var(--ease);
+    animation: fadeIn var(--transition);
 }
 
 .dialog {
+    --button-surface: var(--color-card);
+
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--space-3);
 
     width: 100%;
     max-width: 1040px;
@@ -123,31 +125,13 @@
     max-width: min(1040px, calc((100dvh - 130px) * 16 / 9));
 }
 
-.close {
+.dialog .close {
     align-self: flex-end;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 44px;
-    height: 44px;
-
-    border: 1px solid var(--color-border-hover);
     border-radius: var(--radius-full);
-    background: var(--color-card);
-    color: var(--color-text-secondary);
-
-    transition:
-        color var(--transition),
-        border-color var(--transition),
-        background var(--transition);
 }
 
-.close:hover {
-    color: var(--color-text);
-    border-color: var(--color-accent-border);
-    background: var(--color-card-hover);
+.dialog .close:not(:hover) {
+    color: var(--color-text-secondary);
 }
 
 .player {
@@ -158,7 +142,7 @@
 
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-lg);
-    background: #000000;
+    background: var(--color-media-bg);
     box-shadow: var(--shadow-lg);
 }
 
@@ -173,10 +157,6 @@
 }
 
 @media (max-width: 540px) {
-    .preview {
-        border-radius: var(--radius-md);
-    }
-
     .player {
         border-radius: var(--radius-md);
     }

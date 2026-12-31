@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { Play, X } from "lucide-react";
 
+import Button from "@/components/ui/Button";
 import styles from "./VideoLightbox.module.css";
 
 interface VideoLightboxProps {
@@ -147,7 +148,10 @@ export default function VideoLightbox({
                             aria-modal="true"
                             aria-label={alt}
                         >
-                            <button
+                            <Button
+                                as="button"
+                                variant="outlined"
+                                size="icon"
                                 ref={closeRef}
                                 type="button"
                                 className={styles.close}
@@ -155,7 +159,7 @@ export default function VideoLightbox({
                                 aria-label={closeLabel}
                             >
                                 <X size={20} />
-                            </button>
+                            </Button>
 
                             <div className={styles.player}>
                                 <iframe

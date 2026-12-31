@@ -6,6 +6,9 @@ import clsx from "clsx";
 import { Link } from "@/i18n/navigation";
 import { getProjectCover } from "@/lib/projects";
 import { Project } from "@/types/project";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
+import { Tag, TagList } from "@/components/ui/Tag";
 import TechnicalCover from "@/components/ui/TechnicalCover";
 import styles from "./ProjectCard.module.css";
 
@@ -26,9 +29,19 @@ export default function ProjectCard({
     const cover = getProjectCover(project);
     const keyFacts = primary ? project.keyFacts : undefined;
     const factsId = `${project.slug}-facts`;
+    const technologies = project.technologies.slice(0, 4);
+    const hiddenCount = project.technologies.length - technologies.length;
+    const action = (
+        <>
+            {t("projectCard.viewProject")}
+            <ArrowUpRight size={17} />
+        </>
+    );
 
     return (
-        <Link
+        <Card
+            as={Link}
+            variant={primary ? "primary" : "standard"}
             href={`/projects/${project.slug}`}
             className={clsx(styles.card, primary && styles.primary)}
             aria-label={`${t("projectCard.viewProject")}: ${project.title}`}
@@ -41,23 +54,25 @@ export default function ProjectCard({
                 )}
             >
                 {cover.kind === "image" ? (
-                    <Image
-                        src={cover.src}
-                        alt={project.title}
-                        fill
-                        quality={90}
-                        sizes={imageSizes}
-                        className={styles.image}
-                    />
+                    <div className={styles.media}>
+                        <Image
+                            src={cover.src}
+                            alt={project.title}
+                            fill
+                            quality={90}
+                            sizes={imageSizes}
+                            className={styles.image}
+                        />
+                    </div>
                 ) : (
                     <TechnicalCover cover={cover} title={project.title} />
                 )}
 
                 {!primary && (
                     <div className={styles.badges}>
-                        <span className={styles.category}>
+                        <Tag variant="overlay">
                             {t(`projectCategories.${project.category}`)}
-                        </span>
+                        </Tag>
                     </div>
                 )}
             </div>
@@ -65,9 +80,9 @@ export default function ProjectCard({
             <div className={styles.content}>
                 <div className={styles.meta}>
                     {primary && (
-                        <span className={styles.category}>
+                        <Tag variant="accent">
                             {t(`projectCategories.${project.category}`)}
-                        </span>
+                        </Tag>
                     )}
 
                     <span className={styles.role}>{project.role}</span>
@@ -81,26 +96,33 @@ export default function ProjectCard({
 
                 <p className={styles.description}>{project.shortDescription}</p>
 
-                {cover.kind === "image" && (
-                    <div className={styles.tech}>
-                        {project.technologies.slice(0, 4).map((tech) => (
-                            <span key={tech} className={styles.tag}>
-                                {tech}
-                            </span>
+                {primary ? (
+                    <TagList className={styles.techList}>
+                        {technologies.map((tech) => (
+                            <li key={tech}>{tech}</li>
                         ))}
 
-                        {project.technologies.length > 4 && (
-                            <span className={styles.tagMore}>
-                                +{project.technologies.length - 4}
-                            </span>
-                        )}
-                    </div>
+                        {hiddenCount > 0 && <li className={styles.moreCount}>+{hiddenCount}</li>}
+                    </TagList>
+                ) : (
+                    cover.kind === "image" && (
+                        <div className={styles.tech}>
+                            {technologies.map((tech) => (
+                                <Tag key={tech}>{tech}</Tag>
+                            ))}
+
+                            {hiddenCount > 0 && <Tag variant="muted">+{hiddenCount}</Tag>}
+                        </div>
+                    )
                 )}
 
-                <span className={styles.cta}>
-                    {t("projectCard.viewProject")}
-                    <ArrowUpRight size={17} />
-                </span>
+                {primary ? (
+                    <Button as="span" variant="outlined" size="compact" className={styles.cta}>
+                        {action}
+                    </Button>
+                ) : (
+                    <span className={styles.action}>{action}</span>
+                )}
             </div>
 
             {keyFacts && (
@@ -113,6 +135,6 @@ export default function ProjectCard({
                     ))}
                 </dl>
             )}
-        </Link>
+        </Card>
     );
 }

@@ -28,10 +28,14 @@ export default function Header() {
     }, []);
 
     useEffect(() => {
+        const background = document.querySelectorAll<HTMLElement>("main, footer");
+
         document.body.style.overflow = menuOpen ? "hidden" : "";
+        background.forEach((element) => element.toggleAttribute("inert", menuOpen));
 
         return () => {
             document.body.style.overflow = "";
+            background.forEach((element) => element.removeAttribute("inert"));
         };
     }, [menuOpen]);
 
@@ -61,7 +65,7 @@ export default function Header() {
     }, [menuOpen]);
 
     return (
-        <header className={clsx(styles.header, scrolled && styles.scrolled)}>
+        <header className={clsx(styles.header, (scrolled || menuOpen) && styles.scrolled)}>
             <div className={styles.container}>
                 <Link href="/" className={styles.logo}>
                     Serhii<span>Yemets</span>

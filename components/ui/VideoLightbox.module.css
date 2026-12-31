@@ -6,30 +6,20 @@
     overflow: hidden;
     padding: 0;
 
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
     background: var(--color-card);
     box-shadow: var(--shadow-lg);
 
-    transition:
-        border-color var(--transition),
-        transform var(--transition),
-        box-shadow var(--transition);
+    transition: border-color var(--transition);
 }
 
 .preview:hover {
-    transform: translateY(-4px);
-    border-color: var(--color-accent-border);
+    border-color: var(--color-accent-text);
 }
 
 .image {
     object-fit: cover;
-    transition: transform 0.6s var(--ease);
-}
-
-.preview:hover .image,
-.preview:focus-visible .image {
-    transform: scale(1.03);
 }
 
 .overlay {
@@ -56,9 +46,8 @@
 
 .play {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    right: clamp(16px, 3vw, 28px);
+    bottom: clamp(14px, 3vw, 24px);
 
     display: inline-flex;
     align-items: center;
@@ -68,27 +57,17 @@
     height: clamp(64px, 9vw, 84px);
     padding-left: 4px;
 
-    border: 1px solid var(--color-accent-border);
     border-radius: var(--radius-full);
-    background: rgba(59, 130, 246, 0.22);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: var(--color-accent-fill);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     color: #ffffff;
-    box-shadow: var(--shadow-accent);
 
-    transition:
-        transform var(--transition),
-        background var(--transition),
-        box-shadow var(--transition);
+    transition: background var(--transition);
 }
 
 .preview:hover .play,
 .preview:focus-visible .play {
-    transform: translate(-50%, -50%) scale(1.07);
-    background: var(--color-accent);
-    box-shadow:
-        0 0 0 10px rgba(59, 130, 246, 0.12),
-        var(--shadow-accent);
+    background: var(--color-accent-fill-hover);
 }
 
 .caption {
@@ -106,14 +85,14 @@
 
 .captionName {
     color: var(--color-text);
-    font-size: clamp(15px, 2vw, 18px);
+    font-size: var(--text-subtitle);
     font-weight: 600;
     letter-spacing: -0.02em;
 }
 
 .captionMeta {
     color: var(--color-text-secondary);
-    font-size: clamp(12px, 1.6vw, 14px);
+    font-size: var(--text-small);
 }
 
 .backdrop {
@@ -151,8 +130,8 @@
     align-items: center;
     justify-content: center;
 
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
 
     border: 1px solid var(--color-border-hover);
     border-radius: var(--radius-full);

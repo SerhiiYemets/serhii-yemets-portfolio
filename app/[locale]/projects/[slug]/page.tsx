@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
+import clsx from "clsx";
+import { ArrowLeft, ArrowUpRight, Cloud, Code, ExternalLink } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -19,7 +20,8 @@ import TechnicalCover from "@/components/ui/TechnicalCover";
 import { GitHubIcon } from "@/components/ui/icons";
 import TrackedLink from "@/components/analytics/TrackedLink";
 import TrackProjectView from "@/components/analytics/TrackProjectView";
-import styles from "./ProjectPage.module.css";
+import baseStyles from "./ProjectPage.module.css";
+import primaryStyles from "./PrimaryProjectPage.module.css";
 
 interface ProjectPageProps {
     params: Promise<{
@@ -72,15 +74,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     const tCategory = await getTranslations("projectCategories");
     const tPages = await getTranslations("projectsPages");
 
+    const isPrimary = project.featuredOrder === 1;
+    const styles = isPrimary ? primaryStyles : baseStyles;
     const cover = getProjectCover(project);
     const gallery = project.images?.slice(1) ?? [];
     const hasLinks = Boolean(project.github || project.demo);
     const { caseStudy } = project;
     const caseStudyBlocks = [
-        { title: t("keyFeatures"), items: caseStudy.features },
-        { title: t("myContribution"), items: caseStudy.contribution },
-        { title: t("engineering"), items: caseStudy.engineering },
-        { title: t("outcome"), items: caseStudy.outcome ?? [] },
+        { key: "features", title: t("keyFeatures"), items: caseStudy.features },
+        { key: "contribution", title: t("myContribution"), items: caseStudy.contribution },
+        { key: "engineering", title: t("engineering"), items: caseStudy.engineering },
+        { key: "outcome", title: t("outcome"), items: caseStudy.outcome ?? [] },
     ].filter(({ items }) => items.length > 0);
 
     return (
@@ -149,7 +153,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             fill
                             preload
                             quality={90}
-                            sizes="(max-width: 1080px) 100vw, 1040px"
+                            sizes={
+                                isPrimary
+                                    ? "(max-width: 1200px) 100vw, 1128px"
+                                    : "(max-width: 1080px) 100vw, 1040px"
+                            }
                             className={styles.heroImage}
                         />
                     ) : (
@@ -164,8 +172,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             <p className={styles.paragraph}>{project.fullDescription}</p>
                         </Reveal>
 
-                        {caseStudyBlocks.map(({ title, items }) => (
-                            <Reveal key={title} className={styles.block}>
+                        {caseStudyBlocks.map(({ key, title, items }) => (
+                            <Reveal
+                                key={key}
+                                className={clsx(
+                                    styles.block,
+                                    isPrimary && key === "outcome" && styles.outcome
+                                )}
+                            >
                                 <h2 className={styles.blockTitle}>{title}</h2>
                                 <ul className={styles.timeline}>
                                     {items.map((item) => (
@@ -204,7 +218,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
                         {project.technologies.length > 0 && (
                             <div className={styles.card}>
-                                <h3 className={styles.cardTitle}>{t("technologies")}</h3>
+                                <h3 className={styles.cardTitle}>
+                                    {isPrimary && (
+                                        <Code
+                                            size={18}
+                                            aria-hidden="true"
+                                            className={styles.productIcon}
+                                        />
+                                    )}
+                                    {t("technologies")}
+                                </h3>
                                 <div className={styles.tags}>
                                     {project.technologies.map((tech) => (
                                         <span key={tech} className={styles.tag}>
@@ -217,7 +240,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
                         {project.infrastructure && (
                             <div className={styles.card}>
-                                <h3 className={styles.cardTitle}>{t("infrastructure")}</h3>
+                                <h3 className={styles.cardTitle}>
+                                    {isPrimary && (
+                                        <Cloud
+                                            size={18}
+                                            aria-hidden="true"
+                                            className={styles.deliveryIcon}
+                                        />
+                                    )}
+                                    {t("infrastructure")}
+                                </h3>
                                 <div className={styles.tags}>
                                     {project.infrastructure.map((item) => (
                                         <span key={item} className={styles.tag}>

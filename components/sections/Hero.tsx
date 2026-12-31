@@ -1,7 +1,4 @@
-"use client";
-
 import { Fragment } from "react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowDown, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -12,27 +9,7 @@ import styles from "./Hero.module.css";
 const directions = getHeroDirections();
 
 export default function Hero() {
-    const prefersReducedMotion = useReducedMotion();
     const t = useTranslations("hero");
-
-    const container: Variants = {
-        hidden: {},
-        show: {
-            transition: {
-                staggerChildren: prefersReducedMotion ? 0 : 0.09,
-                delayChildren: prefersReducedMotion ? 0 : 0.05,
-            },
-        },
-    };
-
-    const item: Variants = {
-        hidden: prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 },
-        show: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-        },
-    };
 
     return (
         <section className={styles.hero}>
@@ -40,30 +17,21 @@ export default function Hero() {
             <div className={styles.grid} aria-hidden="true" />
 
             <div className={styles.container}>
-                <motion.div
-                    className={styles.content}
-                    variants={container}
-                    initial="hidden"
-                    animate="show"
-                >
-                    <motion.p data-motion className={styles.badge} variants={item}>
+                <div className={styles.content}>
+                    <p className={styles.badge}>
                         <span className={styles.dot} />
                         {t("badge")}
-                    </motion.p>
+                    </p>
 
-                    <motion.p data-motion className={styles.label} variants={item}>
-                        {t("role")}
-                    </motion.p>
-
-                    <motion.h1 data-motion className={styles.title} variants={item}>
+                    <h1 className={styles.title}>
                         {t("greeting")} <span>Serhii Yemets</span>
-                    </motion.h1>
+                    </h1>
 
-                    <motion.p data-motion className={styles.description} variants={item}>
-                        {t("description")}
-                    </motion.p>
+                    <p className={styles.role}>{t("role")}</p>
 
-                    <motion.div data-motion className={styles.actions} variants={item}>
+                    <p className={styles.description}>{t("description")}</p>
+
+                    <div className={styles.actions}>
                         <a href="#projects" className={styles.primaryButton}>
                             {t("viewProjects")}
                             <ArrowDown size={18} />
@@ -73,67 +41,75 @@ export default function Hero() {
                             <Mail size={18} />
                             {t("contactMe")}
                         </Link>
-                    </motion.div>
+                    </div>
 
-                    <motion.div data-motion className={styles.directions} variants={item}>
+                    <div className={styles.directions}>
                         <p className={styles.directionsNote}>{t("skillsNote")}</p>
 
                         <dl className={styles.directionsList}>
                             {directions.map(({ key, skills }) => (
-                                <Fragment key={key}>
+                                <div key={key} className={styles.direction}>
                                     <dt>{key}</dt>
-                                    <dd>{skills.join(", ")}</dd>
-                                </Fragment>
+                                    <dd>
+                                        {skills.map((skill, index) => (
+                                            <Fragment key={skill}>
+                                                {index > 0 && ", "}
+                                                <span>{skill}</span>
+                                            </Fragment>
+                                        ))}
+                                    </dd>
+                                </div>
                             ))}
                         </dl>
-                    </motion.div>
-                </motion.div>
+                    </div>
+                </div>
 
-                <motion.div
-                    data-motion
-                    className={styles.codeCard}
-                    initial={
-                        prefersReducedMotion
-                            ? { opacity: 1 }
-                            : { opacity: 0, y: 24, scale: 0.98 }
-                    }
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                >
+                <div className={styles.codeCard}>
                     <div className={styles.codeHeader}>
-                        <span />
-                        <span />
-                        <span />
+                        <div className={styles.windowDots} aria-hidden="true">
+                            <span />
+                            <span />
+                            <span />
+                        </div>
                         <p className={styles.codeFile}>developer.ts</p>
                     </div>
 
                     <pre className={styles.code}>
                         <code>
-                            {`const developer = {
-  location: "${t("card.location")}",
-  // ${t("skillsNote")}
-`}
+                            <span className={styles.line}>
+                                <span className={styles.codeKeyword}>const</span>{" "}
+                                <span className={styles.codeName}>developer</span>
+                                {" = {"}
+                            </span>
+                            <span className={styles.line}>
+                                {"  "}
+                                <span className={styles.codeKey}>location</span>
+                                {": "}
+                                <span className={styles.codeValue}>
+                                    {`"${t("card.location")}"`}
+                                </span>
+                                {","}
+                            </span>
+                            <span className={styles.line}>{`  // ${t("skillsNote")}`}</span>
                             {directions.map(({ key, skills }) => (
-                                <Fragment key={key}>
+                                <span key={key} className={styles.line}>
                                     {"  "}
-                                    <span className={styles.codeDirection}>{key}</span>
+                                    <span className={styles.codeKey}>{key}</span>
                                     {": ["}
                                     {skills.map((skill, index) => (
                                         <Fragment key={skill}>
                                             {index > 0 && ", "}
-                                            <span className={styles.codeSkill}>{`"${skill}"`}</span>
+                                            <span className={styles.codeValue}>{`"${skill}"`}</span>
                                         </Fragment>
                                     ))}
-                                    {"],\n"}
-                                </Fragment>
+                                    {"],"}
+                                </span>
                             ))}
-                            {"};"}
+                            <span className={styles.line}>{"};"}</span>
                         </code>
                     </pre>
-                </motion.div>
+                </div>
             </div>
         </section>
     );
 }
-
-

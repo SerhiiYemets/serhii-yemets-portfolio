@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 
 import Reveal from "@/components/ui/Reveal";
-import SkillAreas from "@/components/sections/SkillAreas";
+import SkillMatrix from "@/components/sections/SkillMatrix";
 import styles from "./TechStack.module.css";
 
 export default function TechStack() {
@@ -18,7 +18,7 @@ export default function TechStack() {
                     <p className={styles.description}>{t("description")}</p>
                 </Reveal>
 
-                <SkillAreas />
+                <SkillMatrix />
             </div>
         </section>
     );

@@ -36,7 +36,7 @@ export default function FeaturedProjects() {
                     <ProjectCard
                         project={primaryProject}
                         primary
-                        imageSizes="(max-width: 900px) 100vw, 720px"
+                        imageSizes="(max-width: 540px) 200vw, (max-width: 900px) 100vw, 720px"
                     />
                 </Reveal>
 

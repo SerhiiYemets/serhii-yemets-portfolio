@@ -53,15 +53,23 @@ export default function ProjectCard({
                     <TechnicalCover cover={cover} title={project.title} />
                 )}
 
-                <div className={styles.badges}>
-                    <span className={styles.category}>
-                        {t(`projectCategories.${project.category}`)}
-                    </span>
-                </div>
+                {!primary && (
+                    <div className={styles.badges}>
+                        <span className={styles.category}>
+                            {t(`projectCategories.${project.category}`)}
+                        </span>
+                    </div>
+                )}
             </div>
 
             <div className={styles.content}>
                 <div className={styles.meta}>
+                    {primary && (
+                        <span className={styles.category}>
+                            {t(`projectCategories.${project.category}`)}
+                        </span>
+                    )}
+
                     <span className={styles.role}>{project.role}</span>
 
                     {project.duration && (

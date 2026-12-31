@@ -1,73 +1,85 @@
 .section {
-    padding: clamp(72px, 10vw, 72px) 0;
+    padding: var(--space-section) 0;
     border-top: 1px solid var(--color-border);
 }
 
 .container {
     max-width: var(--container);
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 var(--space-6);
 
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 72px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-9);
     align-items: start;
 }
 
 .subtitle {
-    margin-bottom: 20px;
-    color: var(--color-accent);
-    text-transform: uppercase;
-    font-size: 14px;
+    margin-bottom: var(--space-3);
+    color: var(--color-accent-text);
+    font-size: var(--text-small);
     font-weight: 600;
     letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .title {
     color: var(--color-text);
-    font-size: clamp(30px, 5vw, 46px);
+    font-size: var(--text-heading);
     line-height: 1.1;
 }
 
 .link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
 
-    margin-top: 28px;
+    min-height: 48px;
+    margin-top: var(--space-7);
+    padding: 0 var(--space-6);
 
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-sm);
     color: var(--color-text);
-    font-size: 15px;
+    font-size: var(--text-body);
     font-weight: 600;
-}
 
-.link svg {
-    transition: transform var(--transition);
+    transition:
+        background var(--transition),
+        border-color var(--transition);
 }
 
 .link:hover {
-    color: var(--color-accent);
-}
-
-.link:hover svg {
-    transform: translateX(3px);
+    border-color: var(--color-accent-text);
+    background: var(--color-card);
 }
 
 .right {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
+    border-top: 2px solid var(--color-accent-text);
 }
 
 .right p {
+    padding: var(--space-5) 0;
     color: var(--color-text-secondary);
-    line-height: 1.8;
-    font-size: 17px;
+    font-size: var(--text-lead);
+    line-height: 1.65;
+}
+
+.right p:first-child {
+    color: var(--color-text);
+}
+
+.right p + p {
+    border-top: 1px solid var(--color-border);
+}
+
+.right p:last-child {
+    padding-bottom: 0;
 }
 
 @media (max-width: 900px) {
     .container {
-        grid-template-columns: 1fr;
-        gap: 36px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-7);
     }
 }

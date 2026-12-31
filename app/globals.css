@@ -16,7 +16,50 @@
   --color-accent-soft: rgba(59, 130, 246, 0.12);
   --color-accent-border: rgba(59, 130, 246, 0.35);
 
+  --color-accent-text: #60a5fa;
+  --color-accent-fill: #2563eb;
+  --color-accent-fill-hover: #1d4ed8;
+  --color-accent-tint: rgba(59, 130, 246, 0.07);
+  --color-border-control: #475569;
+  --color-grid-line: rgba(148, 163, 184, 0.07);
+
+  --color-syntax-string: #b8e986;
+  --color-syntax-key: #7cc0ff;
+  --color-syntax-keyword: #b9aef0;
+  --color-syntax-muted: #8494ab;
+  --color-syntax-gutter: #71829b;
+
+  --color-level-commercial: var(--color-accent-text);
+  --color-level-training: #b9aef0;
+  --color-level-studied: var(--color-text-secondary);
+
+  --color-area-product: var(--color-accent-text);
+  --color-area-data: #6fdcb0;
+  --color-area-delivery: #b8e986;
+
   --color-success: #22c55e;
+
+  --text-caption: 13px;
+  --text-small: 14px;
+  --text-body: 16px;
+  --text-subtitle: 18px;
+  --text-lead: clamp(17px, 1.4vw, 19px);
+  --text-title: 22px;
+  --text-heading: clamp(30px, 5vw, 46px);
+  --text-headline: clamp(36px, 4vw, 52px);
+  --text-display: clamp(40px, 13vw, 56px);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 88px;
+  --space-section: clamp(64px, 6vw, 88px);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -39,6 +82,12 @@
     "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", monospace;
+}
+
+@media (min-width: 541px) {
+  :root {
+    --text-display: clamp(56px, 5.8vw, 80px);
+  }
 }
 
 *,

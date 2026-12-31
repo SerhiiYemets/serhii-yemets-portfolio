@@ -12,7 +12,7 @@
 }
 
 .scrolled {
-    border-bottom-color: var(--color-border);
+    border-bottom-color: var(--color-border-strong);
     background: var(--color-bg);
 }
 
@@ -20,7 +20,7 @@
     max-width: var(--container);
     height: var(--header-height);
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 var(--space-6);
 
     display: flex;
     align-items: center;
@@ -29,10 +29,11 @@
 
 .logo {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     gap: 6px;
+    min-height: 44px;
 
-    font-size: 18px;
+    font-size: var(--text-subtitle);
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--color-text);
@@ -41,7 +42,7 @@
 }
 
 .logo span {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
 }
 
 .logo:hover {
@@ -63,8 +64,8 @@
     height: 44px;
     flex-shrink: 0;
 
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-sm);
     color: var(--color-text);
 
     transition:
@@ -81,6 +82,7 @@
     display: none;
     max-height: calc(100dvh - var(--header-height));
     overflow-y: auto;
+    overscroll-behavior: contain;
 
     border-bottom: 1px solid var(--color-border);
     background: var(--color-bg);
@@ -118,7 +120,7 @@
 }
 
 .mobileLinkActive {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
 }
 
 .mobileMenu .menuSwitcher {

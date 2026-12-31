@@ -4,6 +4,9 @@ import { ArrowLeft } from "lucide-react";
 
 import { ensureLocale } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
+import SectionHeader from "@/components/ui/SectionHeader";
 import styles from "./not-found.module.css";
 
 interface NotFoundMetadataProps {
@@ -23,17 +26,22 @@ export default async function NotFound() {
     const t = await getTranslations("errors.notFound");
 
     return (
-        <div className={styles.page}>
-            <div className={styles.container}>
+        <section className={styles.section}>
+            <Container>
                 <p className={styles.code}>{t("code")}</p>
-                <h1 className={styles.title}>{t("title")}</h1>
-                <p className={styles.description}>{t("description")}</p>
 
-                <Link href="/" className={styles.button}>
-                    <ArrowLeft size={18} />
-                    {t("backHome")}
-                </Link>
-            </div>
-        </div>
+                <SectionHeader
+                    title={t("title")}
+                    description={t("description")}
+                    layout="column"
+                    headingLevel="h1"
+                >
+                    <Button as={Link} variant="primary" href="/" className={styles.button}>
+                        <ArrowLeft size={18} />
+                        {t("backHome")}
+                    </Button>
+                </SectionHeader>
+            </Container>
+        </section>
     );
 }

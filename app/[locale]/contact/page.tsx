@@ -6,7 +6,11 @@ import { ensureLocale } from "@/i18n/locale";
 import { buildPageMetadata } from "@/i18n/metadata";
 import { socialLinks } from "@/data/socialLinks";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
+import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 import TrackedLink from "@/components/analytics/TrackedLink";
 import styles from "./page.module.css";
 
@@ -60,46 +64,46 @@ export default async function ContactPage({ params }: PageProps) {
     ];
 
     return (
-        <div className={styles.page}>
-            <div className={styles.container}>
-                <Reveal className={styles.header}>
-                    <p className={styles.eyebrow}>{t("eyebrow")}</p>
+        <section className={styles.section}>
+            <Container className={styles.container}>
+                <SectionHeader
+                    eyebrow={t("eyebrow")}
+                    title={t("title")}
+                    description={t("lede")}
+                    layout="column"
+                    headingLevel="h1"
+                />
 
-                    <h1 className={styles.title}>{t("title")}</h1>
-
-                    <p className={styles.lede}>{t("lede")}</p>
-                </Reveal>
-
-                <Reveal className={styles.emailCard} delay={0.05}>
-                    <div>
-                        <p className={styles.emailLabel}>{t("preferEmail")}</p>
-                        <TrackedLink
-                            href={`mailto:${socialLinks.email}`}
-                            event="email_click"
-                            className={styles.emailValue}
-                        >
-                            {socialLinks.email}
-                        </TrackedLink>
-                    </div>
-
-                    <TrackedLink
-                        href={`mailto:${socialLinks.email}`}
-                        event="email_click"
-                        className={styles.emailButton}
-                    >
-                        <Mail size={18} />
-                        {t("sendEmail")}
-                    </TrackedLink>
-                </Reveal>
-
-                <div className={styles.channels}>
-                    {channels.map(({ label, value, href, Icon, external, event }, index) => (
-                        <Reveal
-                            key={label}
-                            className={styles.channelWrap}
-                            delay={index * 0.08}
-                        >
+                <div className={styles.contacts}>
+                    <Reveal delay={0.05}>
+                        <Card as="div" variant="static" className={styles.emailCard}>
+                            <p className={styles.emailLabel}>{t("preferEmail")}</p>
                             <TrackedLink
+                                href={`mailto:${socialLinks.email}`}
+                                event="email_click"
+                                className={styles.emailValue}
+                            >
+                                {socialLinks.email}
+                            </TrackedLink>
+
+                            <Button
+                                as={TrackedLink}
+                                variant="primary"
+                                href={`mailto:${socialLinks.email}`}
+                                event="email_click"
+                                className={styles.emailButton}
+                            >
+                                <Mail size={18} />
+                                {t("sendEmail")}
+                            </Button>
+                        </Card>
+                    </Reveal>
+
+                    {channels.map(({ label, value, href, Icon, external, event }, index) => (
+                        <Reveal key={label} delay={index * 0.08}>
+                            <Card
+                                as={TrackedLink}
+                                variant="standard"
                                 href={href}
                                 event={event}
                                 className={styles.channel}
@@ -117,11 +121,11 @@ export default async function ContactPage({ params }: PageProps) {
                                 </span>
 
                                 <ArrowUpRight size={18} className={styles.channelArrow} />
-                            </TrackedLink>
+                            </Card>
                         </Reveal>
                     ))}
                 </div>
-            </div>
-        </div>
+            </Container>
+        </section>
     );
 }

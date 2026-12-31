@@ -1,0 +1,22 @@
+.text {
+    border-top: 2px solid var(--color-accent-text);
+}
+
+.text p {
+    padding: var(--space-5) 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-lead);
+    line-height: 1.65;
+}
+
+.text p:first-child {
+    color: var(--color-text);
+}
+
+.text p + p {
+    border-top: 1px solid var(--color-border);
+}
+
+.text p:last-child {
+    padding-bottom: 0;
+}

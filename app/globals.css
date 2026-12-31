@@ -13,7 +13,6 @@
   --color-text-tertiary: #7c8ba1;
 
   --color-accent: #3b82f6;
-  --color-accent-hover: #2563eb;
   --color-accent-soft: rgba(59, 130, 246, 0.12);
   --color-accent-border: rgba(59, 130, 246, 0.35);
 
@@ -107,12 +106,10 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 24px;
   --radius-full: 999px;
 
   --shadow-control: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.4);
-  --shadow-accent: 0 8px 30px rgba(59, 130, 246, 0.28);
 
   --blur-overlay: 6px;
 

@@ -2,9 +2,9 @@ import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
-import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import RuledText from "@/components/ui/RuledText";
 import SectionHeader from "@/components/ui/SectionHeader";
 import styles from "./About.module.css";
 
@@ -21,11 +21,11 @@ export default function About() {
                     </Button>
                 </SectionHeader>
 
-                <Reveal className={styles.right} delay={0.1}>
+                <RuledText delay={0.1}>
                     <p>{t("p1")}</p>
                     <p>{t("p2")}</p>
                     <p>{t("p3")}</p>
-                </Reveal>
+                </RuledText>
             </Container>
         </section>
     );

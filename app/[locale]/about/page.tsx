@@ -6,8 +6,13 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ensureLocale } from "@/i18n/locale";
 import { buildPageMetadata } from "@/i18n/metadata";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
+import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
-import SkillAreas from "@/components/sections/SkillAreas";
+import RuledText from "@/components/ui/RuledText";
+import SectionHeader from "@/components/ui/SectionHeader";
+import SkillMatrix from "@/components/sections/SkillMatrix";
 import styles from "./page.module.css";
 
 interface PageProps {
@@ -43,58 +48,67 @@ function AboutContent() {
     ];
 
     return (
-        <div className={styles.page}>
-            <div className={styles.container}>
-                <Reveal className={styles.header}>
-                    <p className={styles.eyebrow}>{t("eyebrow")}</p>
+        <>
+            <section className={styles.section}>
+                <Container>
+                    <SectionHeader
+                        eyebrow={t("eyebrow")}
+                        title={t("title")}
+                        description={t("lede")}
+                        headingLevel="h1"
+                    />
 
-                    <h1 className={styles.title}>{t("title")}</h1>
+                    <div className={styles.intro}>
+                        <RuledText>
+                            <p>{t("p1")}</p>
+                            <p>{t("p2")}</p>
+                            <p>{t("p3")}</p>
+                        </RuledText>
 
-                    <p className={styles.lede}>{t("lede")}</p>
-                </Reveal>
-
-                <div className={styles.intro}>
-                    <Reveal className={styles.bio}>
-                        <p>{t("p1")}</p>
-                        <p>{t("p2")}</p>
-                        <p>{t("p3")}</p>
-                    </Reveal>
-
-                    <Reveal className={styles.factsCard} delay={0.1}>
-                        {facts.map(({ label, value, Icon }) => (
-                            <div key={label} className={styles.fact}>
-                                <span className={styles.factIcon}>
-                                    <Icon size={18} />
-                                </span>
-                                <div>
-                                    <p className={styles.factLabel}>{label}</p>
-                                    <p className={styles.factValue}>{value}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </Reveal>
-                </div>
-
-                <section className={styles.skills}>
-                    <Reveal>
-                        <h2 className={styles.skillsTitle}>{t("skillsTitle")}</h2>
-                    </Reveal>
-
-                    <SkillAreas />
-                </section>
-
-                <Reveal className={styles.cta}>
-                    <div>
-                        <h2 className={styles.ctaTitle}>{t("ctaTitle")}</h2>
-                        <p className={styles.ctaText}>{t("ctaText")}</p>
+                        <Reveal delay={0.1}>
+                            <Card as="dl" variant="static">
+                                {facts.map(({ label, value, Icon }) => (
+                                    <div key={label} className={styles.fact}>
+                                        <dt>
+                                            <Icon size={18} aria-hidden="true" />
+                                            {label}
+                                        </dt>
+                                        <dd>{value}</dd>
+                                    </div>
+                                ))}
+                            </Card>
+                        </Reveal>
                     </div>
+                </Container>
+            </section>
 
-                    <Link href="/contact" className={styles.ctaButton}>
-                        {t("ctaButton")}
-                        <ArrowRight size={18} />
-                    </Link>
-                </Reveal>
-            </div>
-        </div>
+            <section className={styles.section}>
+                <Container>
+                    <SectionHeader title={t("skillsTitle")} />
+
+                    <SkillMatrix />
+                </Container>
+            </section>
+
+            <section className={styles.section}>
+                <Container>
+                    <SectionHeader
+                        title={t("ctaTitle")}
+                        description={t("ctaText")}
+                        layout="column"
+                    >
+                        <Button
+                            as={Link}
+                            variant="primary"
+                            href="/contact"
+                            className={styles.ctaButton}
+                        >
+                            {t("ctaButton")}
+                            <ArrowRight size={18} />
+                        </Button>
+                    </SectionHeader>
+                </Container>
+            </section>
+        </>
     );
 }

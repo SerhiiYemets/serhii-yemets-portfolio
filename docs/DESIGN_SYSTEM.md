@@ -13,9 +13,7 @@ The portfolio reads like a precise technical specification: structure comes from
 | Home page, header, footer | Built from the tokens and shared components |
 | All project pages, including `TechnicalCover` | Built from the tokens and shared components, with one style |
 | Category pages | Built from the tokens and shared components |
-| About, Contact, 404, `SkillAreas` | Not moved yet |
-
-`--color-accent-hover`, `--shadow-accent` and `--radius-xl` exist only for the pages that are not moved yet. Do not use them in new code.
+| About, Contact, 404 | Built from the tokens and shared components |
 
 ## Principles
 
@@ -95,10 +93,10 @@ Inter is the text typeface (`--font-sans`). The code card uses the system monosp
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--text-display` | `clamp(40px, 13vw, 56px)`; from 541px `clamp(56px, 5.8vw, 80px)` | Name in the Hero, title of a project page |
-| `--text-headline` | `clamp(36px, 4vw, 52px)` | Title of the SushiMax card on the home page, `h1` of a category page |
+| `--text-display` | `clamp(40px, 13vw, 56px)`; from 541px `clamp(56px, 5.8vw, 80px)` | Name in the Hero, title of a project page, code of the 404 page |
+| `--text-headline` | `clamp(36px, 4vw, 52px)` | Title of the SushiMax card on the home page, `h1` of a category page, About, Contact and 404 |
 | `--text-heading` | `clamp(30px, 5vw, 46px)` | Section heading |
-| `--text-title` | 22px | Card title, role in the Hero, gallery title, block title of a project page up to 1024px |
+| `--text-title` | 22px | Card title, largest size of the email address on Contact, role in the Hero, gallery title, block title of a project page up to 1024px |
 | `--text-lead` | `clamp(17px, 1.4vw, 19px)` | Lead paragraph |
 | `--text-subtitle` | 18px | Section description, logo, mobile menu, block title and overview of a project page |
 | `--text-body` | 16px | Body text, buttons, links |
@@ -189,9 +187,9 @@ Each component takes the element or component to render in `as`, so links keep t
 
 | Variant | Use |
 | --- | --- |
-| `standard` | A link to a project |
+| `standard` | A link to a project or a contact channel |
 | `primary` | SushiMax on the home page |
-| `static` | A card that is not a link, for example an achievement or the details of a project |
+| `static` | A card that is not a link, for example an achievement, the details of a project, the facts on About or the email on Contact |
 
 `Card` gives the surface and the states. The content defines its own layout.
 
@@ -206,7 +204,11 @@ One width for all sections. Change the side padding with `--container-padding`.
 
 ### SectionHeader
 
-Eyebrow, `h2` and an optional description, inside `Reveal`. `layout="stacked"` (default) is placed above the content, `layout="column"` beside it. Children follow the text, for example a button. With `headingLevel="h1"` it is the header of a page, and the title is larger.
+Optional eyebrow, `h2` and an optional description, inside `Reveal`. `layout="stacked"` (default) is placed above the content, `layout="column"` beside it. Children follow the text, for example a button. With `headingLevel="h1"` it is the header of a page, and the title is larger.
+
+### RuledText
+
+Paragraphs separated by rules, with an accent line at the top and the first paragraph in the main text color, inside `Reveal`. Its children are `p` elements. Used in the About section of the home page and on the About page.
 
 ### Project page
 
@@ -217,6 +219,12 @@ A cover is a technical cover or an image of 16:9. The only rule for a single pro
 ### Category page
 
 `SectionHeader`, then the cards in the same grid as on the home page: three columns, and one column up to 900px.
+
+### About, Contact and 404
+
+- About: `SectionHeader`, `RuledText` beside a static card with the facts, `SkillMatrix`, then a closing section with a primary button. One column up to 900px.
+- Contact: `SectionHeader` beside the contacts, one column up to 900px. The email is a static card with a primary button, each other channel is a standard card. The phone number, the email address and the links are never cut.
+- 404: the code in display size, then `SectionHeader` with a primary button. The grid and the glow are not used on these three pages.
 
 ### Unique components
 
@@ -229,12 +237,12 @@ Custom properties do not work in media query conditions, so these values are wri
 | Width | Change |
 | --- | --- |
 | up to 1024px | Mobile menu; compact list instead of the code card; block titles of a project page above the text |
-| up to 900px | One column for cards, About, video and a project page |
+| up to 900px | One column for cards, About, Contact, video and a project page |
 | up to 540px | Square SushiMax cover, stacked full-width buttons, facts in one column |
 
 Use only these three in new code. Exceptions that keep the approved look: 860px (skills table, achievements), 720px (footer), 560px (achievement padding), 380px (header padding) and 359px (language switcher in the menu).
 
-The 1024px value is repeated in `Header`, `Navigation`, `LanguageSwitcher`, `Hero`, `SkillMatrix` and the project page. The first four must change together.
+The 1024px value is repeated in `Header`, `Navigation`, `LanguageSwitcher`, `Hero`, `SkillMatrix`, the About page and the project page. The first four must change together.
 
 ## Accessibility
 
@@ -271,6 +279,9 @@ For the areas that use the system, direct values are allowed only here. Add a ro
 | 560×420px glow and its offset, 64px grid, 720px height, 30% and 96% mask stops | Project page | Geometry of a decoration |
 | 780px, 184px, 320px | Project page | Line length of the header, column of the block titles, width of the panel |
 | 10×1px, `0.8em` | Project page | Marker of a list item |
+| `clamp(min(36px, 10.5vw), 4vw, 52px)` | `--text-headline` on About | Below 343px the longest Ukrainian word of the title does not fit at 36px |
+| `clamp()` with `7vw - 8.4px` | Email address on Contact | The address stays on one line at 320px |
+| 320px | Facts on About | Width of the panel, as on a project page |
 | 15, 16px icons | Project page | Icon size follows the text beside it |
 | 5, 6, 7, 10, 14, 18, 32, 40, 56 and 96px, `cqi`, percentages and `clamp()` | `TechnicalCover` | The drawing and its text scale with the cover; the values keep the approved look |
 | 12.5px | Endpoint in `TechnicalCover` | The longest endpoint must fit on a card |

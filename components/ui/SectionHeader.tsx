@@ -5,7 +5,7 @@ import Reveal from "@/components/ui/Reveal";
 import styles from "./SectionHeader.module.css";
 
 interface SectionHeaderProps {
-    eyebrow: string;
+    eyebrow?: string;
     title: string;
     description?: string;
     layout?: "stacked" | "column";
@@ -23,7 +23,7 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
     return (
         <Reveal className={clsx(layout === "stacked" && styles.stacked)}>
-            <p className={styles.eyebrow}>{eyebrow}</p>
+            {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
 
             <Heading className={clsx(styles.title, Heading === "h1" && styles.pageTitle)}>
                 {title}

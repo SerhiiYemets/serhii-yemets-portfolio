@@ -31,10 +31,12 @@ export default function Header() {
         const background = document.querySelectorAll<HTMLElement>("main, footer");
 
         document.body.style.overflow = menuOpen ? "hidden" : "";
+        document.documentElement.style.scrollPaddingTop = menuOpen ? "0px" : "";
         background.forEach((element) => element.toggleAttribute("inert", menuOpen));
 
         return () => {
             document.body.style.overflow = "";
+            document.documentElement.style.scrollPaddingTop = "";
             background.forEach((element) => element.removeAttribute("inert"));
         };
     }, [menuOpen]);
@@ -55,19 +57,31 @@ export default function Header() {
             }
         };
 
+        const onPopState = () => setMenuOpen(false);
+
         document.addEventListener("keydown", onKeyDown);
         window.addEventListener("resize", onResize);
+        window.addEventListener("popstate", onPopState);
 
         return () => {
             document.removeEventListener("keydown", onKeyDown);
             window.removeEventListener("resize", onResize);
+            window.removeEventListener("popstate", onPopState);
         };
     }, [menuOpen]);
 
     return (
         <header className={clsx(styles.header, (scrolled || menuOpen) && styles.scrolled)}>
+            <a href="#main-content" className={styles.skipLink} inert={menuOpen}>
+                {t("common.skipToContent")}
+            </a>
+
             <div className={styles.container}>
-                <Link href="/" className={styles.logo}>
+                <Link
+                    href="/"
+                    className={styles.logo}
+                    onClick={() => setMenuOpen(false)}
+                >
                     Serhii<span>Yemets</span>
                 </Link>
 

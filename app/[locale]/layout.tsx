@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -16,6 +16,10 @@ const inter = Inter({
     display: "swap",
     variable: "--font-inter",
 });
+
+export const viewport: Viewport = {
+    themeColor: "#0b0f19",
+};
 
 interface LocaleLayoutProps {
     children: React.ReactNode;
@@ -68,7 +72,9 @@ export default async function LocaleLayout({
             <body>
                 <NextIntlClientProvider>
                     <Header />
-                    <main>{children}</main>
+                    <main id="main-content" tabIndex={-1}>
+                        {children}
+                    </main>
                     <Footer />
                 </NextIntlClientProvider>
 

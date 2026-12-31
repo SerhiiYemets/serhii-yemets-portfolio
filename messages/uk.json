@@ -218,6 +218,7 @@
         "navLabel": "Підвал"
     },
     "common": {
+        "skipToContent": "Перейти до основного вмісту",
         "openMenu": "Відкрити меню",
         "closeMenu": "Закрити меню",
         "menuLabel": "Головна навігація"

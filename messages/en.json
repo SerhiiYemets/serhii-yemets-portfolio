@@ -218,6 +218,7 @@
         "navLabel": "Footer"
     },
     "common": {
+        "skipToContent": "Skip to main content",
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
         "menuLabel": "Main navigation"

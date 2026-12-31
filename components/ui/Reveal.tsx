@@ -1,7 +1,13 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { animate, inView } from "framer-motion";
+import {
+    useLayoutEffect,
+    useRef,
+    useState,
+    useSyncExternalStore,
+    type ReactNode,
+} from "react";
 
 interface RevealProps {
     children: ReactNode;
@@ -11,6 +17,8 @@ interface RevealProps {
     duration?: number;
 }
 
+const subscribe = () => () => {};
+
 export default function Reveal({
     children,
     className,
@@ -18,26 +26,53 @@ export default function Reveal({
     y = 20,
     duration = 0.6,
 }: RevealProps) {
-    const prefersReducedMotion = useReducedMotion();
+    const ref = useRef<HTMLDivElement>(null);
+    const isHydrating = useSyncExternalStore(
+        subscribe,
+        () => false,
+        () => true
+    );
+    const [isServerRendered] = useState(isHydrating);
 
-    if (prefersReducedMotion) {
-        return <div className={className}>{children}</div>;
-    }
+    useLayoutEffect(() => {
+        const element = ref.current;
+
+        if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+
+        if (isServerRendered && element.getBoundingClientRect().top < window.innerHeight) {
+            return;
+        }
+
+        element.style.opacity = "0";
+        element.style.transform = `translateY(${y}px)`;
+
+        let animation: ReturnType<typeof animate> | undefined;
+
+        const stopObserving = inView(
+            element,
+            () => {
+                animation = animate(
+                    element,
+                    { opacity: [0, 1], y: [y, 0] },
+                    { duration, delay, ease: [0.22, 1, 0.36, 1] }
+                );
+            },
+            { amount: 0.2 }
+        );
+
+        return () => {
+            stopObserving();
+            animation?.stop();
+            element.style.opacity = "";
+            element.style.transform = "";
+        };
+    }, [isServerRendered, delay, y, duration]);
 
     return (
-        <motion.div
-            data-motion
-            className={className}
-            initial={{ opacity: 0, y }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-                duration,
-                delay,
-                ease: [0.22, 1, 0.36, 1],
-            }}
-        >
+        <div ref={ref} data-motion className={className}>
             {children}
-        </motion.div>
+        </div>
     );
 }

@@ -16,6 +16,32 @@
     background: var(--color-bg);
 }
 
+.skipLink {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-4);
+    z-index: 1;
+
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-5);
+
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-fill);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: 600;
+}
+
+.skipLink:not(:focus) {
+    transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+    outline-color: var(--color-text);
+}
+
 .container {
     max-width: var(--container);
     height: var(--header-height);

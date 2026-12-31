@@ -99,6 +99,7 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-height) + 24px);
@@ -166,6 +167,11 @@ img {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+main:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar {

@@ -38,7 +38,7 @@ The portfolio reads like a precise technical specification: structure comes from
 | `--color-selected` | `#1c3158` | Active language, pressed outlined control |
 | `--color-border` | `#1f2937` | Quiet rule |
 | `--color-border-strong` | `#2a3548` | Card border, table rule |
-| `--color-border-hover` | `#334155` | Label on a cover, scrollbar hover |
+| `--color-border-hover` | `#334155` | Label on a cover, scrollbar hover, dashed frame of an empty project list |
 | `--color-border-control` | `#64748b` | Border of an outlined control |
 | `--color-separator` | `#475569` | Separator in a plain list, frame of a certificate preview |
 | `--color-grid-line` | `#94a3b8` at 7% | Background grid |
@@ -96,9 +96,9 @@ Inter is the text typeface (`--font-sans`). The code card uses the system monosp
 | `--text-display` | `clamp(40px, 13vw, 56px)`; from 541px `clamp(56px, 5.8vw, 80px)` | Name in the Hero, title of a project page, code of the 404 page |
 | `--text-headline` | `clamp(36px, 4vw, 52px)` | Title of the SushiMax card on the home page, `h1` of a category page, About, Contact and 404 |
 | `--text-heading` | `clamp(30px, 5vw, 46px)` | Section heading |
-| `--text-title` | 22px | Card title, largest size of the email address on Contact, role in the Hero, gallery title, block title of a project page up to 1024px |
+| `--text-title` | 22px | Card title, largest size of the email address on Contact, role in the Hero, gallery title, block title of a project page up to 1024px, skill area up to 860px |
 | `--text-lead` | `clamp(17px, 1.4vw, 19px)` | Lead paragraph |
-| `--text-subtitle` | 18px | Section description, logo, mobile menu, block title and overview of a project page |
+| `--text-subtitle` | 18px | Section description, logo, mobile menu, skill area, name in the video caption, block title and overview of a project page |
 | `--text-body` | 16px | Body text, buttons, links |
 | `--text-small` | 14px | Secondary labels, eyebrow |
 | `--text-caption` | 13px | Short labels only |
@@ -164,7 +164,7 @@ The action inside the SushiMax card is not a separate link. It takes the primary
 
 ## Components
 
-Each component takes the element or component to render in `as`, so links keep their own behaviour. The look comes from a named variant, not from boolean props.
+`Button`, `Card` and `Container` take the element or component to render in `as`, so links keep their own behaviour. The look comes from a named variant, not from boolean props.
 
 ### Button
 
@@ -240,6 +240,8 @@ Custom properties do not work in media query conditions, so these values are wri
 | up to 900px | One column for cards, About, Contact, video and a project page |
 | up to 540px | Square SushiMax cover, stacked full-width buttons, facts in one column |
 
+The button in the About section of the home page keeps its own width up to 540px. It is part of the approved look.
+
 Use only these three in new code. Exceptions that keep the approved look: 860px (skills table, achievements), 720px (footer), 560px (achievement padding), 380px (header padding) and 359px (language switcher in the menu).
 
 The 1024px value is repeated in `Header`, `Navigation`, `LanguageSwitcher`, `Hero`, `SkillMatrix`, the About page and the project page. The first four must change together.
@@ -275,7 +277,9 @@ For the areas that use the system, direct values are allowed only here. Add a ro
 | 17, 18, 20, 22, 30px | Icons in TSX, icon alignment in `SkillMatrix` | The icon size is a prop of the icon; it follows the text beside it |
 | `3vw`, `4vw`, `9vw` | Middle value of a `clamp()` in `VideoLightbox` | Fluid step between two sizes |
 | `16 / 9`, `16 / 10`, `21%` | Video, cover of a project page, standard cover, square SushiMax crop | Ratio and position of an image |
-| 760×680px glow and its offset | `Hero` | Geometry of a decoration |
+| 760×680px glow and its offset, 30% and 96% mask stops | `Hero` | Geometry of a decoration |
+| `100deg`, `85%` | Gradient of the name in `Hero` | Direction and end of the approved gradient |
+| `1ch`, `2ch` | Line numbers of the code card | The column follows the width of a digit |
 | 560×420px glow and its offset, 64px grid, 720px height, 30% and 96% mask stops | Project page | Geometry of a decoration |
 | 780px, 184px, 320px | Project page | Line length of the header, column of the block titles, width of the panel |
 | 10×1px, `0.8em` | Project page | Marker of a list item |

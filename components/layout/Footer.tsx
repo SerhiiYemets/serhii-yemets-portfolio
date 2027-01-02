@@ -8,6 +8,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import TrackedLink from "@/components/analytics/TrackedLink";
+import { HomeLink } from "./Header";
 import styles from "./Footer.module.css";
 
 const socials = [
@@ -25,9 +26,9 @@ export default function Footer() {
             <Container className={styles.container}>
                 <div className={styles.top}>
                     <div className={styles.brand}>
-                        <Link href="/" className={styles.logo}>
+                        <HomeLink className={styles.logo}>
                             Serhii<span>Yemets</span>
-                        </Link>
+                        </HomeLink>
 
                         <p className={styles.tagline}>{t("footer.tagline")}</p>
                     </div>

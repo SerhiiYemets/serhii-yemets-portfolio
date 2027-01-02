@@ -88,6 +88,11 @@
 }
 
 .mobileMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
     display: none;
     max-height: calc(100dvh - var(--header-height));
     overflow-y: auto;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { ComponentProps, MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
@@ -12,6 +13,18 @@ import Container from "@/components/ui/Container";
 import Navigation from "./Navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
 import styles from "./Header.module.css";
+
+export function HomeLink(props: Omit<ComponentProps<typeof Link>, "href" | "onNavigate">) {
+    const pathname = usePathname();
+
+    const scrollToTop = () => {
+        if (pathname === "/") {
+            window.scrollTo({ top: 0 });
+        }
+    };
+
+    return <Link {...props} href="/" onNavigate={scrollToTop} />;
+}
 
 export default function Header() {
     const pathname = usePathname();
@@ -72,20 +85,26 @@ export default function Header() {
         };
     }, [menuOpen]);
 
+    const skipToContent = (event: MouseEvent<HTMLAnchorElement>) => {
+        event.preventDefault();
+        document.getElementById("main-content")?.focus();
+    };
+
     return (
         <header className={clsx(styles.header, (scrolled || menuOpen) && styles.scrolled)}>
-            <a href="#main-content" className={styles.skipLink} inert={menuOpen}>
+            <a
+                href="#main-content"
+                className={styles.skipLink}
+                inert={menuOpen}
+                onClick={skipToContent}
+            >
                 {t("common.skipToContent")}
             </a>
 
             <Container className={styles.bar}>
-                <Link
-                    href="/"
-                    className={styles.logo}
-                    onClick={() => setMenuOpen(false)}
-                >
+                <HomeLink className={styles.logo} onClick={() => setMenuOpen(false)}>
                     Serhii<span>Yemets</span>
-                </Link>
+                </HomeLink>
 
                 <Navigation />
 

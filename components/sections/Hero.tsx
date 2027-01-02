@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import NextLink from "next/link";
 import { ArrowDown, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -34,7 +35,7 @@ export default function Hero() {
                     <p className={styles.description}>{t("description")}</p>
 
                     <div className={styles.actions}>
-                        <Button as="a" variant="primary" href="#projects">
+                        <Button as={NextLink} variant="primary" href="#projects">
                             {t("viewProjects")}
                             <ArrowDown size={18} />
                         </Button>

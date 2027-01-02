@@ -38,7 +38,7 @@ export default function VideoLightbox({
 
     const close = useCallback(() => {
         setOpen(false);
-        triggerRef.current?.focus();
+        triggerRef.current?.focus({ preventScroll: true });
     }, []);
 
     useEffect(() => {
